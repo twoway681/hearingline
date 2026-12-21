@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getDataset } from '@/lib/dataset';
-import { SITE, siteUrl, clinicHref, formatDate } from '@/lib/format';
+import { SITE, clinicHref, formatDate } from '@/lib/format';
 import { CorrectionForm } from '@/components/CorrectionForm';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +18,7 @@ export default async function CorrectionsPage({
   const sp = await searchParams;
   const id = typeof sp.clinic === 'string' ? sp.clinic : '';
   const clinic = id ? getDataset().byId.get(id) : undefined;
-  const page = clinic ? `${siteUrl()}${clinicHref(clinic)}` : '';
+  const path = clinic ? clinicHref(clinic) : '';
 
   return (
     <div className="wrap">
@@ -47,7 +47,7 @@ export default async function CorrectionsPage({
         <CorrectionForm
           address={SITE.contactEmail}
           clinicName={clinic ? `${clinic.name}, ${clinic.town}` : undefined}
-          clinicPage={page || undefined}
+          clinicPath={path || undefined}
         />
 
         <h2>What happens next</h2>

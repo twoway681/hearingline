@@ -22,14 +22,22 @@ export function ContactActions({
 }) {
   const [copied, setCopied] = useState<'address' | 'message' | null>(null);
   const [noMailApp, setNoMailApp] = useState(false);
+  const [origin, setOrigin] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const mailto = `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}${
-    body ? `${subject ? '&' : '?'}body=${encodeURIComponent(body)}` : ''
-  }`;
+  // Links must point at the domain the visitor is actually on, not at a base
+  // baked in at build time: previews and future custom domains included.
+  useEffect(() => setOrigin(window.location.origin), []);
+
+  const withOrigin = (text: string) => text.replaceAll('{{ORIGIN}}', origin || window.location.origin);
+  const bodyNow = () => (body ? withOrigin(body) : '');
+  const mailtoNow = () =>
+    `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}${
+      body ? `${subject ? '&' : '?'}body=${encodeURIComponent(bodyNow())}` : ''
+    }`;
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(address)}${
     subject ? `&su=${encodeURIComponent(subject)}` : ''
-  }${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+  }${body && origin ? `&body=${encodeURIComponent(bodyNow())}` : ''}`;
 
   const copy = useCallback(async (text: string, what: 'address' | 'message') => {
     try {
@@ -61,7 +69,7 @@ export function ContactActions({
 
   const tryMailApp = () => {
     setNoMailApp(false);
-    window.location.href = mailto;
+    window.location.href = mailtoNow();
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       // If the page is still here, no mail app opened.
@@ -79,7 +87,7 @@ export function ContactActions({
           Open email app
         </button>
         {body && (
-          <button type="button" className="btn-ghost" onClick={() => copy(body, 'message')}>
+          <button type="button" className="btn-ghost" onClick={() => copy(bodyNow(), 'message')}>
             {copied === 'message' ? 'Message copied' : 'Copy message'}
           </button>
         )}

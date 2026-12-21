@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ContactActions } from './ContactActions';
 
 /**
@@ -11,17 +11,20 @@ import { ContactActions } from './ContactActions';
 export function CorrectionForm({
   address,
   clinicName,
-  clinicPage,
+  clinicPath,
 }: {
   address: string;
   clinicName?: string;
-  clinicPage?: string;
+  clinicPath?: string;
 }) {
   const [clinic, setClinic] = useState(clinicName ?? '');
   const [wrong, setWrong] = useState('');
   const [right, setRight] = useState('');
   const [from, setFrom] = useState('');
   const [shown, setShown] = useState(false);
+  const [origin, setOrigin] = useState('');
+  useEffect(() => setOrigin(window.location.origin), []);
+  const clinicPage = clinicPath && origin ? `${origin}${clinicPath}` : '';
 
   const subject = `Correction${clinic ? `: ${clinic}` : ''}`;
   const body = useMemo(
