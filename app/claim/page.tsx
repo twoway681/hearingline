@@ -6,6 +6,7 @@ import { ContactActions } from '@/components/ContactActions';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Claim your profile',
+  robots: { index: false, follow: true },
   description: 'Claim a hearing clinic profile to correct its details. Free, and it does not change ranking.',
 };
 

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ clinicId:
   const { clinicId } = await params;
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
   if (!clinic) return { title: 'Not found' };
-  return { title: `Claim ${clinic.name}` };
+  return { title: `Claim ${clinic.name}`, robots: { index: false, follow: true } };
 }
 
 export default async function ClaimClinicPage({ params }: { params: Promise<{ clinicId: string }> }) {

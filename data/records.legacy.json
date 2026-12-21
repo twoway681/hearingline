@@ -30084,24 +30084,25 @@
  },
  {
   "src": "open-data",
-  "name": "Hidden Hearing",
+  "name": "Jeremy Solomon Opticians (hearing care)",
   "town": "Welwyn Garden City",
   "postcode": "AL86BP",
   "address": "62 Howardsgate, Welwyn Garden City, AL8 6BP",
   "region": "R5 East of England",
-  "phone": "0800 688 8859",
-  "website": "https://www.hiddenhearing.co.uk",
+  "phone": "01707 334455",
+  "website": "https://www.jeremysolomonopticians.com/hearing-care",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
    "https://www.hiddenhearing.co.uk",
-   "https://www.hiddenhearing.co.uk/hearing-aids/prices"
+   "https://www.hiddenhearing.co.uk/hearing-aids/prices",
+   "http://www.hiddenhearing.co.uk"
   ],
   "lat": 51.800804,
   "lon": -0.205373,
@@ -30118,49 +30119,16 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "Free hearing test advertised; no hearing-aid prices published online (only Oneplan aftercare 'from \u00a375 per year').",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hidden Hearing, which no longer trades at this address. Free hearing test advertised; no hearing-aid prices published online (only Oneplan aftercare 'from \u00a375 per year').",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "East of England"
- },
- {
-  "src": "open-data",
-  "name": "Hidden Hearing Welwyn Garden City",
-  "town": "Welwyn Garden City",
-  "postcode": "AL86BP",
-  "address": "Jeremy Solomon Opticians Welwyn Vision 62 Howardsgate, Welwyn Garden City, AL8 6BP",
-  "region": "R5 East of England",
-  "phone": "0800 740 8706",
-  "website": "http://www.hiddenhearing.co.uk",
-  "maps_url": "",
-  "closed": false,
-  "has_contact": true,
-  "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
-  "entry_price": "",
-  "premium_price": "",
-  "source_urls": [
-   "http://www.hiddenhearing.co.uk",
-   "https://www.hiddenhearing.co.uk/hearing-aids/prices"
+  "price_region_pass": "East of England",
+  "merged_from_duplicate": [
+   "Hidden Hearing",
+   "Hidden Hearing Welwyn Garden City",
+   "Jeremy Solomon Opticians (hearing care)"
   ],
-  "lat": 51.80034273201368,
-  "lon": -0.2048259021050735,
-  "category": "Hearing aid dispenser",
-  "source_release": "Foursquare OS Places, release 2025-02-06",
-  "source_licence": "Apache-2.0",
-  "source_datasets": [
-   "Foursquare"
-  ],
-  "source_record_ids": [
-   "fsq:0813836582270f312e9e9a81"
-  ],
-  "confidence": null,
-  "osm_match": "",
-  "osm_match_id": "",
-  "review": "",
-  "price_note": "Free hearing test advertised; no hearing-aid prices published online (only Oneplan aftercare 'from \u00a375 per year').",
-  "price_checked_at": "2026-12-21",
-  "price_region_pass": "East of England"
+  "rebrand_evidence": "https://www.jeremysolomonopticians.com/hearing-care",
+  "rebrand_note": "Hearing care is offered at the same practice and postcode (62 Howardsgate, Welwyn Garden City AL8 6BP) by Jeremy Solomon Opticians; the Amplifon concession there is now the practice own hearing service."
  },
  {
   "src": "open-data",
@@ -34385,21 +34353,21 @@
  },
  {
   "src": "open-data",
-  "name": "Hidden Hearing Bristol",
+  "name": "The Hearing People (Yate West Gate Centre)",
   "town": "Yate",
   "postcode": "BS374AX",
   "address": "21 West Walk, Yate, BS37 4AX",
   "region": "R4 South West",
-  "phone": "0800 740 8706",
-  "website": "http://www.hiddenhearing.co.uk",
+  "phone": "0800 023 8000",
+  "website": "https://thehearingpeople.co.uk",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
-  "entry_price": "\u00a31,698 (Bernafon Alpha 3 ITE, finance example)",
-  "premium_price": "\u00a32,999 (Oticon Intent 4 R, finance example)",
+  "price_status": "unknown",
+  "test_price": "",
+  "entry_price": "",
+  "premium_price": "",
   "source_urls": [
    "https://www.hiddenhearing.co.uk/hearing-aids/",
    "https://www.audika.co.uk/hearing-aids/prices",
@@ -34420,9 +34388,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "No price ladder published. Only finance examples naming models: \"a pair of Bernafon Alpha 3 ITE hearing aids - Price: \u00a31,698\" and \"Oticon Intent 4 R (advanced) Price: \u00a32,999\". Not a published entry/premium ladder.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hidden Hearing Bristol, which no longer trades at this address. No price ladder published. Only finance examples naming models: \"a pair of Bernafon Alpha 3 ITE hearing aids - Price: \u00a31,698\" and \"Oticon Intent 4 R (advanced) Price: \u00a32,999\". Not a published entry/premium ladder.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "South West"
+  "price_region_pass": "South West",
+  "merged_from_duplicate": [
+   "Hidden Hearing Bristol"
+  ],
+  "rebrand_evidence": "https://thehearingpeople.co.uk/nhs/bnssg/",
+  "rebrand_note": "The Hearing People list Yate West Gate Centre, 21 West Walk, Yate BS37 4AX, the same address as the record."
  },
  {
   "src": "open-data",
@@ -40124,19 +40097,19 @@
  },
  {
   "src": "open-data",
-  "name": "Hidden Hearing",
+  "name": "Sun Street Opticians (hearing service)",
   "town": "Waltham Abbey",
   "postcode": "EN91EJ",
   "address": "54 Sun St, Waltham Abbey, EN9 1EJ",
   "region": "R1 London NW",
   "phone": "0800 688 8859",
-  "website": "http://www.hiddenhearing.co.uk",
+  "website": "https://www.sunstreetopticians.co.uk",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
@@ -40158,9 +40131,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "Test: Free hearing test. No hearing-aid prices published. The site's prices page shows only the Oneplan aftercare scheme \"from \u00a375 per year\"; no per-aid pricing.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hidden Hearing, which no longer trades at this address. Test: Free hearing test. No hearing-aid prices published. The site's prices page shows only the Oneplan aftercare scheme \"from \u00a375 per year\"; no per-aid pricing.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "London"
+  "price_region_pass": "London",
+  "merged_from_duplicate": [
+   "Hidden Hearing"
+  ],
+  "rebrand_evidence": "https://www.sunstreetopticians.co.uk",
+  "rebrand_note": "Sun Street Opticians trade at 54 Sun Street, Waltham Abbey EN9 1EJ, the record address and postcode, and advertise a hearing service."
  },
  {
   "src": "open-data",
@@ -41239,21 +41217,21 @@
  },
  {
   "src": "open-data",
-  "name": "Bloom Hearing Specialists",
+  "name": "Vision Centre Opticians & Audiologist",
   "town": "Gloucester",
   "postcode": "GL11SL",
   "address": "50 Northgate St, Gloucester, GL1 1SL",
   "region": "R4 South West",
-  "phone": "0800 612 7978",
-  "website": "https://www.bloomhearing.co.uk",
+  "phone": "01452 410494",
+  "website": "https://visiongloucester.co.uk",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "complete",
-  "test_price": "Free at-home hearing test",
-  "entry_price": "\u00a31,500 per pair (Value tier, no model named)",
-  "premium_price": "\u00a35,345 per pair (Platinum Plus tier, no model named)",
+  "price_status": "unknown",
+  "test_price": "",
+  "entry_price": "",
+  "premium_price": "",
   "source_urls": [
    "https://www.bloomhearing.co.uk/",
    "https://www.outsideclinic.co.uk/",
@@ -41274,9 +41252,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "bloomhearing.co.uk now redirects to OutsideClinic. Tier pricing only: Value From \u00a31,500 a pair to Platinum Plus \u00a35,345 a pair; no hearing-aid model named.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Bloom Hearing Specialists, which no longer trades at this address. bloomhearing.co.uk now redirects to OutsideClinic. Tier pricing only: Value From \u00a31,500 a pair to Platinum Plus \u00a35,345 a pair; no hearing-aid model named.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "South West"
+  "price_region_pass": "South West",
+  "merged_from_duplicate": [
+   "Bloom Hearing Specialists"
+  ],
+  "rebrand_evidence": "https://visiongloucester.co.uk",
+  "rebrand_note": "Vision Centre Opticians & Audiologist trade at 50 Northgate St, Gloucester GL1 1SQ, the record address and postcode."
  },
  {
   "src": "open-data",
@@ -44194,19 +44177,19 @@
  },
  {
   "src": "open-data",
-  "name": "Hidden Hearing",
+  "name": "Check My Hearing (Croasdales Health Centre)",
   "town": "Bury St. Edmunds",
   "postcode": "IP331BE",
   "address": "1 The Traverse, Bury St. Edmunds, IP33 1BE",
   "region": "R5 East of England",
   "phone": "0800 688 8859",
-  "website": "https://www.hiddenhearing.co.uk",
+  "website": "https://checkmyhearing.co.uk",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
@@ -44228,9 +44211,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "Free hearing test advertised; no hearing-aid prices published online (only Oneplan aftercare 'from \u00a375 per year').",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hidden Hearing, which no longer trades at this address. Free hearing test advertised; no hearing-aid prices published online (only Oneplan aftercare 'from \u00a375 per year').",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "East of England"
+  "price_region_pass": "East of England",
+  "merged_from_duplicate": [
+   "Hidden Hearing"
+  ],
+  "rebrand_evidence": "https://checkmyhearing.co.uk",
+  "rebrand_note": "Check My Hearing gives its clinic as Croasdales Health Centre, 1 The Traverse, Bury St Edmunds IP33 1BJ, the same address as the record."
  },
  {
   "src": "open-data",
@@ -49563,19 +49551,19 @@
  },
  {
   "src": "open-data",
-  "name": "Bloom Hearing Specialists",
+  "name": "Arnold Hearing Specialists (Woodthorpe)",
   "town": "Nottingham",
   "postcode": "NG54HP",
   "address": "2a Thackeray's Lane, Nottingham, NG5 4HP",
   "region": "R6 East Midlands",
-  "phone": "0115 920 3333",
-  "website": "http://www.bloomhearing.co.uk/en/stores/east-midlands/nottingham",
+  "phone": "0115 6488700",
+  "website": "https://arnoldhearingspecialists.com/woodthorpe/",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free at-home hearing test",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
@@ -49597,9 +49585,14 @@
   "osm_match": "Arnold Hearing Specialists",
   "osm_match_id": "way/354696765",
   "review": "",
-  "price_note": "Bloom/OutsideClinic publishes tiers only, no model names: Value from \u00a31,500 a pair, Bronze \u00a32,945, Silver \u00a33,645, Gold \u00a33,995, Platinum \u00a34,645, Platinum Plus \u00a35,345.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Bloom Hearing Specialists, which no longer trades at this address. Bloom/OutsideClinic publishes tiers only, no model names: Value from \u00a31,500 a pair, Bronze \u00a32,945, Silver \u00a33,645, Gold \u00a33,995, Platinum \u00a34,645, Platinum Plus \u00a35,345.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "East Midlands"
+  "price_region_pass": "East Midlands",
+  "merged_from_duplicate": [
+   "Bloom Hearing Specialists"
+  ],
+  "rebrand_evidence": "https://arnoldhearingspecialists.com/woodthorpe/",
+  "rebrand_note": "Arnold Hearing Specialists give 2a Thackerays Lane, NG5 4HP, the same address and postcode as the record."
  },
  {
   "src": "open-data",
@@ -59085,19 +59078,19 @@
  },
  {
   "src": "open-data",
-  "name": "Hearing Care Centre",
+  "name": "Ridgways Hearing Care (Endon)",
   "town": "Endon",
   "postcode": "ST99DR",
   "address": "Station Buildings, Station Rd, Endon, ST9 9DR",
   "region": "R7 West Midlands",
   "phone": "01782 505666",
-  "website": "http://www.bloomhearing.co.uk",
+  "website": "https://ridgwayshearingcare.com",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free online hearing check",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
@@ -59119,9 +59112,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "Site now serves OutsideClinic at-home service: free online hearing check only, no hearing aid prices published.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hearing Care Centre, which no longer trades at this address. Site now serves OutsideClinic at-home service: free online hearing check only, no hearing aid prices published.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "West Midlands"
+  "price_region_pass": "West Midlands",
+  "merged_from_duplicate": [
+   "Hearing Care Centre"
+  ],
+  "rebrand_evidence": "https://ridgwayshearingcare.com/contact/",
+  "rebrand_note": "Ridgways Hearing Care gives Station Buildings, Station Road, Endon ST9 9DR, the same address as the record."
  },
  {
   "src": "open-data",
@@ -60094,21 +60092,21 @@
  },
  {
   "src": "open-data",
-  "name": "Hidden Hearing Paignton",
+  "name": "Specsavers Paignton - The Devon Clinic Hearing Centre",
   "town": "Paignton",
   "postcode": "TQ45BY",
   "address": "The Clinic, 30a Hyde Rd, Paignton, TQ4 5BY",
   "region": "R4 South West",
   "phone": "0800 740 8706",
-  "website": "http://www.hiddenhearing.co.uk",
+  "website": "https://www.specsavers.co.uk/stores/thedevonclinic-hearing",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free hearing test",
-  "entry_price": "\u00a31,698 (Bernafon Alpha 3 ITE, finance example)",
-  "premium_price": "\u00a32,999 (Oticon Intent 4 R, finance example)",
+  "price_status": "unknown",
+  "test_price": "",
+  "entry_price": "",
+  "premium_price": "",
   "source_urls": [
    "https://www.hiddenhearing.co.uk/hearing-aids/",
    "https://www.audika.co.uk/hearing-aids/prices",
@@ -60129,9 +60127,14 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "No price ladder published. Only finance examples naming models: \"a pair of Bernafon Alpha 3 ITE hearing aids - Price: \u00a31,698\" and \"Oticon Intent 4 R (advanced) Price: \u00a32,999\". Not a published entry/premium ladder.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Hidden Hearing Paignton, which no longer trades at this address. No price ladder published. Only finance examples naming models: \"a pair of Bernafon Alpha 3 ITE hearing aids - Price: \u00a31,698\" and \"Oticon Intent 4 R (advanced) Price: \u00a32,999\". Not a published entry/premium ladder.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "South West"
+  "price_region_pass": "South West",
+  "merged_from_duplicate": [
+   "Hidden Hearing Paignton"
+  ],
+  "rebrand_evidence": "https://www.specsavers.co.uk/stores/thedevonclinic-hearing",
+  "rebrand_note": "Specsavers runs the hearing centre at 30 Hyde Road, Paignton TQ4 5BY, the record address (30a Hyde Rd) and postcode."
  },
  {
   "src": "open-data",
@@ -94942,24 +94945,25 @@
  },
  {
   "src": "open-data",
-  "name": "Bloom Hearing Specialists",
+  "name": "Arnold Hearing Specialists (Lincoln)",
   "town": "Lincoln",
   "postcode": "LN22JP",
   "address": "Cabourne Court, 2 Cabourne Avenue, Lincoln, LN2 2JP",
   "region": "R6 East Midlands",
-  "phone": "",
-  "website": "https://www.bloomhearing.co.uk/en-gb/stores/home-visits/lincoln-hearing-aids",
+  "phone": "01522 452200",
+  "website": "https://arnoldhearingspecialists.com/lincoln/",
   "maps_url": "",
   "closed": false,
   "has_contact": true,
   "has_price": false,
-  "price_status": "checked_no_complete_set",
-  "test_price": "Free at-home hearing test",
+  "price_status": "unknown",
+  "test_price": "",
   "entry_price": "",
   "premium_price": "",
   "source_urls": [
    "https://www.bloomhearing.co.uk/en-gb/stores/home-visits/lincoln-hearing-aids",
-   "https://www.outsideclinic.co.uk/hearing-care/hearing-aids"
+   "https://www.outsideclinic.co.uk/hearing-care/hearing-aids",
+   "https://www.hearingcentrelincoln.com/"
   ],
   "lat": 53.24778747558594,
   "lon": -0.5241095125675201,
@@ -94977,9 +94981,16 @@
   "osm_match": "",
   "osm_match_id": "",
   "review": "",
-  "price_note": "Bloom/OutsideClinic publishes tiers only, no model names: Value from \u00a31,500 a pair, Bronze \u00a32,945, Silver \u00a33,645, Gold \u00a33,995, Platinum \u00a34,645, Platinum Plus \u00a35,345.",
+  "price_note": "Prices cleared: the ladder recorded here belonged to Bloom Hearing Specialists, which no longer trades at this address. Bloom/OutsideClinic publishes tiers only, no model names: Value from \u00a31,500 a pair, Bronze \u00a32,945, Silver \u00a33,645, Gold \u00a33,995, Platinum \u00a34,645, Platinum Plus \u00a35,345.",
   "price_checked_at": "2026-12-21",
-  "price_region_pass": "East Midlands"
+  "price_region_pass": "East Midlands",
+  "merged_from_duplicate": [
+   "Bloom Hearing Specialists",
+   "Arnold Hearing Centres",
+   "Arnold Hearing Specialists Lincoln"
+  ],
+  "rebrand_evidence": "https://arnoldhearingspecialists.com/lincoln/",
+  "rebrand_note": "Arnold Hearing Specialists give 2 Cabourne Court, LN2 2JP, the same address and postcode as the record."
  },
  {
   "src": "open-data",
@@ -126136,32 +126147,6 @@
   "premium_price": null,
   "source_urls": [
    "https://www.woottonopticianshearingcare.co.uk/hearing-aids-northampton"
-  ]
- },
- {
-  "src": "growth-20261221",
-  "name": "Arnold Hearing Specialists Lincoln",
-  "town": "Lincoln",
-  "postcode": "LN22JP",
-  "address": "Cabourne Court, Lincoln, LN2 2JP",
-  "region": "R6 East Midlands",
-  "phone": "01522 452200",
-  "website": "https://www.hearingcentrelincoln.com/",
-  "maps_url": "",
-  "closed": false,
-  "has_contact": true,
-  "has_price": false,
-  "price_status": "unknown",
-  "test_price": null,
-  "entry_price": null,
-  "premium_price": null,
-  "source_urls": [
-   "https://www.hearingcentrelincoln.com/"
-  ],
-  "address_note": "The page gives Cabourne Court and the postcode, no street number.",
-  "price_note": "",
-  "merged_from_duplicate": [
-   "Arnold Hearing Centres"
   ]
  },
  {

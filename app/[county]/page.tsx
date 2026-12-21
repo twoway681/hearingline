@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCounty } from '@/lib/dataset';
+import { canonical } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,8 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ county: s
   const c = getCounty(county);
   if (!c) return { title: 'Not found' };
   return {
-    title: `Hearing clinics in ${c.county}`,
-    description: `Towns in ${c.county} with enough hearing clinics to compare, and what each clinic publishes.`,
+    title: `Hearing aid prices and hearing clinics in ${c.county}`,
+    description: `Every town in ${c.county} with hearing clinics to compare, the prices they publish, and the date each price was checked.`,
+    alternates: { canonical: canonical(`/${c.slug}`) },
+    robots: { index: true, follow: true },
   };
 }
 

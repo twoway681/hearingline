@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getClinicByUrlId, MIN_PRICE_ROWS_FOR_PRICE_PAGE } from '@/lib/dataset';
 import { basisLabel, clinicHref, formatDate, money, priceRowLabel, shortDate } from '@/lib/format';
 import type { ClinicRecord } from '@/lib/types';
+import { clinicJsonLd, canonical } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,8 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ clinicId:
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
   if (!clinic) return { title: 'Clinic not found' };
   return {
-    title: `${clinic.name}: prices`,
+    title: `${clinic.name}, ${clinic.town}: hearing aid prices`,
     description: `Every price ${clinic.name} in ${clinic.town} publishes, with the source and the date it was checked.`,
+    alternates: { canonical: canonical(`${clinicHref(clinic)}/prices`) },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -35,6 +38,11 @@ export default async function PricesPage({ params }: { params: Promise<{ clinicI
         <span>/</span>
         <span>Prices</span>
       </nav>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd(clinic, `${clinicHref(clinic)}/prices`)) }}
+      />
 
       <div className="prose" style={{ maxWidth: '100%' }}>
         <h1>{clinic.name}: prices</h1>

@@ -12,8 +12,9 @@ import { plural } from '@/lib/format';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Hearing clinics',
+  title: 'Find a hearing clinic',
   description: 'Search UK hearing clinics by postcode, service, price band and NHS availability.',
+  robots: { index: false, follow: true },
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<RawParams> }) {

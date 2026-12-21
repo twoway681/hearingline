@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { getDataset } from '@/lib/dataset';
 import { SearchForm } from '@/components/SearchForm';
-import { formatDate } from '@/lib/format';
+import { formatDate, siteUrl } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  alternates: { canonical: siteUrl() },
+};
 
 export default function HomePage() {
   const ds = getDataset();

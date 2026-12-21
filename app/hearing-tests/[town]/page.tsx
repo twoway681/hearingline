@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDataset, getTown } from '@/lib/dataset';
 import { ResultCard } from '@/components/ResultCard';
 import { money } from '@/lib/format';
+import { canonical } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,8 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
   const t = getTown(town);
   if (!t || !t.hasHub) return { title: 'Town not found' };
   return {
-    title: `Hearing tests in ${t.town}`,
-    description: `Every hearing clinic we list in ${t.town}, with published prices, NHS availability and checked dates.`,
+    title: `Hearing aid and hearing test prices in ${t.town}`,
+    description: `Hearing clinics in ${t.town}: the prices each one publishes, which offer free hearing tests, which offer NHS hearing aids, and the date every price was checked.`,
+    alternates: { canonical: canonical(`/hearing-tests/${t.slug}`) },
+    robots: { index: true, follow: true },
   };
 }
 

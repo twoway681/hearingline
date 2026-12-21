@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { canonical } from '@/lib/seo';
 import { getDataset } from '@/lib/dataset';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
+  alternates: { canonical: canonical('/for-clinics') },
   title: 'For clinics',
   description: 'Claim your profile, correct your details, and see what hearingline shows patients.',
 };

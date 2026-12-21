@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { canonical } from '@/lib/seo';
 import { getDataset } from '@/lib/dataset';
 import { SITE, clinicHref, formatDate } from '@/lib/format';
 import { CorrectionForm } from '@/components/CorrectionForm';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
+  alternates: { canonical: canonical('/corrections') },
   title: 'Corrections',
   description: 'How to report a wrong price, address or phone number, and what we do about it.',
 };

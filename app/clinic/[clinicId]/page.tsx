@@ -16,6 +16,7 @@ import {
 import type { ClinicRecord } from '@/lib/types';
 import { isVerifiedRegistration } from '@/lib/types';
 import { practitionersForPostcode } from '@/lib/practitioners';
+import { clinicJsonLd, isIndexableClinic, canonical } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,9 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<{ clinicId:
   const { clinicId } = await params;
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
   if (!clinic) return { title: 'Clinic not found' };
+  const indexable = isIndexableClinic(clinic);
   return {
-    title: `${clinic.name}, ${clinic.town}`,
-    description: `Hearing test and hearing aid prices published by ${clinic.name} in ${clinic.town}, with sources and checked dates.`,
+    title: `${clinic.name}, ${clinic.town}: hearing test and hearing aid prices`,
+    description: indexable
+      ? `Hearing test and hearing aid prices published by ${clinic.name} in ${clinic.town}, with the source and the date each price was checked.`
+      : `${clinic.name} in ${clinic.town}: address, phone and what we have checked. No published prices recorded.`,
+    alternates: { canonical: canonical(clinicHref(clinic)) },
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
@@ -107,6 +113,13 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
         {townEntry?.hasHub && <><Link href={`/hearing-tests/${townEntry.slug}`}>{clinic.town}</Link><span>/</span></>}
         <span>{clinic.name}</span>
       </nav>
+
+      {isIndexableClinic(clinic) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd(clinic, clinicHref(clinic))) }}
+        />
+      )}
 
       <div className="profile">
         <div className="profile-head">
