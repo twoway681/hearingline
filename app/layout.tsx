@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     'A UK directory of hearing clinics that shows what each clinic publishes: hearing test and hearing aid prices, what was checked, and when.',
   metadataBase: new URL(siteUrl()),
   robots: { index: true, follow: true },
+  verification: {
+    google: '98IiwzjzTvwSyjtRaEaZ2vrfXr-i14QIW1IiupbXSrU',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
