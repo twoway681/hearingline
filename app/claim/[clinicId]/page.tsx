@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getClinicByUrlId } from '@/lib/dataset';
-import { SITE, clinicHref, formatPostcode } from '@/lib/format';
+import { SITE, siteUrl, clinicHref, formatPostcode } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +19,7 @@ export default async function ClaimClinicPage({ params }: { params: Promise<{ cl
   if (!clinic) notFound();
 
   const subject = `Claim: ${clinic.name} (${clinic.locationId})`;
-  const body = `Clinic: ${clinic.name}\nLocation id: ${clinic.locationId}\nTown: ${clinic.town}\nPage: https://hearingline.uk${clinicHref(clinic)}\n\nYour name:\nYour role at the clinic:\nWork email:\n\nDetails that are wrong or missing (address, phone, hours, prices, NHS availability):\n`;
+  const body = `Clinic: ${clinic.name}\nLocation id: ${clinic.locationId}\nTown: ${clinic.town}\nPage: ${siteUrl()}${clinicHref(clinic)}\n\nYour name:\nYour role at the clinic:\nWork email:\n\nDetails that are wrong or missing (address, phone, hours, prices, NHS availability):\n`;
   const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { siteUrl } from '@/lib/format';
 import { Inter } from 'next/font/google';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   },
   description:
     'A UK directory of hearing clinics that shows what each clinic publishes: hearing test and hearing aid prices, what was checked, and when.',
-  metadataBase: new URL('https://hearingline.uk'),
+  metadataBase: new URL(siteUrl()),
   robots: { index: true, follow: true },
 };
 

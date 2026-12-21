@@ -3,9 +3,22 @@ import type { ClinicRecord, PriceBasis, PricePoint } from './types';
 export const SITE = {
   name: 'hearingline',
   tagline: 'UK hearing clinics, with their prices in the open',
-  /** Replace with the live mailbox before deploy. */
-  contactEmail: 'corrections@hearingline.uk',
+  /** Monitored inbox for corrections, claims and enquiries. */
+  contactEmail: 'u5xgy0@mail.instinct.com',
 };
+
+/**
+ * Canonical origin for absolute URLs (metadata, sitemap, robots, correction
+ * emails). Set SITE_URL in the environment; on Vercel the production URL is
+ * used when SITE_URL is absent; local development falls back to localhost.
+ */
+export function siteUrl(): string {
+  const explicit = process.env.SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, '');
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  return 'http://localhost:3200';
+}
 
 export const RADII = [1, 3, 5, 10, 25, 50] as const;
 export const MILES_TO_KM = 1.609344;

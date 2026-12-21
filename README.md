@@ -59,10 +59,19 @@ shape is confined to `lib/adapters/legacy.ts`. When the CQC / NHS spine lands:
   only ever returns rows the register confirms.
 - NHS availability is only asserted where the clinic's own site publishes an NHS hearing-care page.
 
+## Environment
+
+| Variable | What it does |
+|---|---|
+| `SITE_URL` | Canonical origin used for `metadataBase`, `/sitemap.xml`, `/robots.txt` and the page links inside correction and claim emails. Example: `https://hearingline.example`. When unset, the Vercel production URL (`VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`) is used, and local development falls back to `http://localhost:3200`. Set it in the deploy environment so canonical URLs never depend on a domain the project does not own. |
+
+Contact address: `SITE.contactEmail` in `lib/format.ts` is `u5xgy0@mail.instinct.com`, a monitored
+inbox. Corrections, claims and both "email us" CTAs point at it.
+
 ## Before deploy
 
-- Confirm the product name and domain; `SITE.contactEmail` in `lib/format.ts` and the `metadataBase`
-  in `app/layout.tsx` are placeholders.
-- `corrections@hearingline.uk` must exist (corrections, claims and the "email us" CTAs point at it).
+- Set `SITE_URL` in the deploy environment.
+- The product name "hearingline" is provisional; the wordmark is in `components/Header.tsx` and the
+  footer.
 - Claim and correction flows are `mailto:` handoffs until a backend exists. There is no form
   submission and no enquiry pipeline yet.

@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { getDataset } from '@/lib/dataset';
-import { clinicHref } from '@/lib/format';
-
-const BASE = 'https://hearingline.uk';
+import { clinicHref, siteUrl } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const BASE = siteUrl();
   const ds = getDataset();
   const staticPages = ['/', '/search', '/how-we-check', '/corrections', '/our-data', '/for-clinics', '/claim'];
   return [

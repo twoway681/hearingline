@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getDataset } from '@/lib/dataset';
-import { SITE, clinicHref, formatDate } from '@/lib/format';
+import { SITE, siteUrl, clinicHref, formatDate } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default async function CorrectionsPage({
   const clinic = id ? getDataset().byId.get(id) : undefined;
   const subject = clinic ? `Correction: ${clinic.name} (${clinic.locationId})` : 'Correction';
   const body = clinic
-    ? `Clinic: ${clinic.name}, ${clinic.town}\nPage: https://hearingline.uk${clinicHref(clinic)}\n\nWhat is wrong:\n\nWhat it should say:\n\nA page that shows the correct information:\n`
+    ? `Clinic: ${clinic.name}, ${clinic.town}\nPage: ${siteUrl()}${clinicHref(clinic)}\n\nWhat is wrong:\n\nWhat it should say:\n\nA page that shows the correct information:\n`
     : `Clinic name and town:\nPage (if you have it):\n\nWhat is wrong:\n\nWhat it should say:\n\nA page that shows the correct information:\n`;
   const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
