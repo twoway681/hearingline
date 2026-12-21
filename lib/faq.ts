@@ -65,7 +65,7 @@ export function chainFaq(view: ChainView, others: ChainView[]): FaqItem[] {
         : '';
     items.push({
       q: `How much do ${def.short} hearing aids cost?`,
-      a: `${def.short}\u2019s published ladder runs from ${money(rungs.entry.amount)} (${rungs.entry.tier}) to ${money(rungs.top.amount)} (${rungs.top.tier}) per pair${topBranded ? `, with branded models up to ${money(topBranded)}` : ''}.${spread} Of the ${view.aidPriceCount} branches where we hold an aid price, ${lowCount} list ${money(rungs.entry.amount)} as their lowest pair price and ${highCount} list ${money(view.toPair)} as their highest. Ladder ${dateRange(def.ladderSource?.checkedAt ?? null, def.ladderSource?.checkedAt ?? null)}.`,
+      a: `The ladder ${def.short} publishes runs from ${money(rungs.entry.amount)} (${rungs.entry.tier}) to ${money(rungs.top.amount)} (${rungs.top.tier}) per pair${topBranded ? `, with branded models up to ${money(topBranded)}` : ''}.${spread} Of the ${view.aidPriceCount} branches where we hold an aid price, ${lowCount} list ${money(rungs.entry.amount)} as their lowest pair price and ${highCount} list ${money(view.toPair)} as their highest. Ladder ${dateRange(def.ladderSource?.checkedAt ?? null, def.ladderSource?.checkedAt ?? null)}.`,
     });
   } else if (!def.publishesLadder) {
     items.push({
@@ -120,9 +120,14 @@ export function townFaq(town: TownIndex): FaqItem[] {
     const feePart = paidTests.length
       ? ` ${paidTests.length} publish a fee, from ${money(Math.min(...paidTests.map((c) => c.priceSummary.testAmount!)))}.`
       : '';
+    const noTest = clinics.length - freeTests - paidTests.length;
+    const checkedNoFee = noTest - unchecked;
+    const rest = noTest
+      ? ` At the other ${noTest} we hold no test price: ${unchecked} have not been checked yet${checkedNoFee > 0 ? ` and ${checkedNoFee} were checked and publish no test fee` : ''}.`
+      : '';
     items.push({
       q: `How much does a hearing test cost in ${town.town}?`,
-      a: `Of the ${clinics.length} clinics we list in ${town.town}, ${freeTests} advertise a free hearing test.${feePart} We hold no test price at ${unchecked} of them, because nobody has read the page yet. ${when ? `Prices ${when}.` : ''}`,
+      a: `Of the ${clinics.length} clinics we list in ${town.town}, ${freeTests} advertise a free hearing test.${feePart}${rest} ${when ? `Prices ${when}.` : ''}`,
     });
   }
 
