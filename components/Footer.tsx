@@ -22,6 +22,7 @@ export function Footer() {
             <li><Link href="/search">Find a clinic</Link></li>
             <li><Link href="/search?service=hearing-test">Hearing tests</Link></li>
             <li><Link href="/search?prices=1">Clinics with published prices</Link></li>
+            <li><Link href="/hearing-aid-prices">What the chains charge</Link></li>
             <li><Link href="/for-clinics">For clinics</Link></li>
             <li><Link href="/claim">Claim your profile</Link></li>
           </ul>

@@ -4,7 +4,9 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getDataset, getTown } from '@/lib/dataset';
 import { ResultCard } from '@/components/ResultCard';
 import { money } from '@/lib/format';
-import { socialMetadata, townCardLines, townJsonLd } from '@/lib/seo';
+import { faqJsonLd, socialMetadata, townCardLines, townJsonLd } from '@/lib/seo';
+import { townFaq, townHasFaq } from '@/lib/faq';
+import { chainsInTown } from '@/lib/chains';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,6 +50,12 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
     : null;
   const freeTests = t.clinics.filter((c) => c.priceSummary.testIsFree).length;
   const nhs = t.clinics.filter((c) => c.nhs.available === true).length;
+  // The FAQ block is built from this town's own records, and only where there is
+  // enough priced data to answer without guessing. Every answer carries the date.
+  const hasFaq = townHasFaq(t);
+  const faq = hasFaq ? townFaq(t) : [];
+  const chainsHere = chainsInTown(t.clinics);
+
   const nearbyTowns = t.county
     ? ds.towns
         .filter((x) => x.hasHub && x.county === t.county && x.slug !== t.slug)
@@ -61,6 +69,14 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(townJsonLd(t, `/hearing-tests/${t.slug}`)) }}
       />
+      {hasFaq && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd(faq, `/hearing-tests/${t.slug}`)),
+          }}
+        />
+      )}
       <nav className="crumbs" aria-label="Breadcrumb">
         {t.county && t.county !== t.town && (
           <>
@@ -96,6 +112,31 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
             </li>
           ))}
         </ul>
+
+        {hasFaq && faq.length > 0 && (
+          <section className="panel" style={{ marginTop: 28 }}>
+            <h2>Hearing test and hearing aid prices in {t.town}</h2>
+            <dl className="faq">
+              {faq.map((item) => (
+                <div key={item.q}>
+                  <dt>{item.q}</dt>
+                  <dd>
+                    {item.a}
+                    {item.q.startsWith('Which hearing aid chains') && chainsHere.length > 0 && (
+                      <div className="chips" style={{ marginTop: 8 }}>
+                        {chainsHere.map((c) => (
+                          <Link key={c.def.slug} className="chip" href={`/hearing-aid-prices/${c.def.slug}`}>
+                            What {c.def.short} charges
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {nearbyTowns.length > 0 && (
           <section className="panel" style={{ marginTop: 28 }}>

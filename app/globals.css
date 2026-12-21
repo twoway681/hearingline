@@ -321,3 +321,10 @@ table.prices td.note { color: var(--muted); font-size: 13px; }
   .price-raw { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
   .prose { padding: 26px 0 48px; }
 }
+
+/* ---------- FAQ blocks ---------- */
+.faq { margin: 0; display: flex; flex-direction: column; gap: 2px; max-width: 74ch; }
+.faq > div { border-top: 1px solid var(--line); padding: 14px 0 4px; }
+.faq dt { font-weight: 600; font-size: 15.5px; margin-bottom: 6px; }
+.faq dd { margin: 0 0 10px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+.faq dd a, .faq dt a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

@@ -112,6 +112,23 @@ export function townJsonLd(town: TownIndex, urlPath: string) {
   };
 }
 
+/**
+ * FAQPage JSON-LD for a page that carries a Q&A block. The answers are the same
+ * sentences rendered on the page, so the markup cannot say more than the page does.
+ */
+export function faqJsonLd(items: { q: string; a: string }[], urlPath: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: canonical(urlPath),
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    })),
+  };
+}
+
 export type CardKind = 'town' | 'clinic' | 'page';
 
 function clamp(s: string, n: number): string {
