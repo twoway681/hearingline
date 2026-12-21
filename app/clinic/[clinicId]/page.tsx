@@ -15,6 +15,7 @@ import {
 } from '@/lib/format';
 import type { ClinicRecord } from '@/lib/types';
 import { isVerifiedRegistration } from '@/lib/types';
+import { practitionersForPostcode } from '@/lib/practitioners';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +39,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
   if (!clinic) notFound();
 
   const ds = getDataset();
+  const practitioners = practitionersForPostcode(clinic.postcode);
   const townEntry = ds.towns.find((t) => t.town === clinic.town);
   const county = clinic.county ? ds.counties.find((c) => c.county === clinic.county) : undefined;
   const hasPricePage = pricePointCount(clinic) >= MIN_PRICE_ROWS_FOR_PRICE_PAGE;
@@ -160,6 +162,17 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
               </div>
             </dl>
           </div>
+
+          {practitioners.length > 0 && (
+            <div className="practitioner-lines">
+              {practitioners.map((p) => (
+                <p className="practitioner-line" key={`${p.name}-${p.registrationNumber}`}>
+                  {p.name}, HCPC registration number {p.registrationNumber}. Register data valid{' '}
+                  {formatDate(p.validOn)}.
+                </p>
+              ))}
+            </div>
+          )}
 
           <div className="profile-actions">
             {hasPricePage && <Link className="btn" href={pricePageHref(clinic)}>See the price list</Link>}

@@ -44,6 +44,11 @@ shape is confined to `lib/adapters/legacy.ts`. When the CQC / NHS spine lands:
 2. swap the import in `lib/dataset.ts`;
 3. leave every page and component untouched.
 
+`data/practitioners.json` is a postcode-keyed HCPC register lookup: name, registration number and the
+date the register data was valid. A clinic page shows a line only where its postcode has an entry;
+every other page shows nothing. Add rows in the same shape and they appear without touching the
+template.
+
 `npm run data:check` prints the counts the UI derives (rows, coordinates, prices, towns, counties).
 
 ### Rules the contract encodes

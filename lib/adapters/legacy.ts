@@ -188,12 +188,11 @@ function splitAddress(address: string, postcode: string): string[] {
 
 function priceCheckFor(status: string, prices: PricePoint[], fromOpenData: boolean): PriceCheck {
   if (status === 'unknown' || status.startsWith('needs_browser')) return 'unchecked';
-  // An open-data row carries no clinic-site check. Unless it arrived with prices,
-  // nobody has looked, whatever the import's status field says.
-  if (fromOpenData && prices.length === 0) return 'unchecked';
-  const hasTest = prices.some((p) => p.kind === 'test');
-  const aidPoints = prices.filter((p) => p.kind === 'aid').length;
-  if (status === 'complete' && hasTest && aidPoints >= 2) return 'complete';
+  // The status field carries the checked/not-checked distinction, including for
+  // open-data rows: the pipeline marks the ones a pass has read. Do not second-guess it.
+  // The pipeline's 'complete' means the clinic published an entry and a premium
+  // aid price. A free or missing test price does not make the set incomplete.
+  if (status === 'complete') return 'complete';
   return prices.length > 0 ? 'partial' : 'none';
 }
 

@@ -200,6 +200,8 @@ input[type="text"]:focus, input[type="search"]:focus, select:focus { border-colo
 .profile-head h1 { font-size: clamp(24px, 20px + 1.2vw, 31px); }
 .profile-sub { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
 .profile-actions { display: flex; flex-direction: column; gap: 8px; }
+.practitioner-lines { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+.practitioner-line { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 4px; }
 .profile-actions .btn, .profile-actions .btn-ghost { width: 100%; }
 .profile-facts { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
 .profile-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 3px; }

@@ -32,7 +32,8 @@ export default function OurDataPage() {
             <tr><th>Clinic locations</th><td className="num">{stats.total.toLocaleString('en-GB')}</td></tr>
             <tr><th>With coordinates</th><td className="num">{stats.withCoordinates.toLocaleString('en-GB')}</td></tr>
             <tr><th>With any published price</th><td className="num">{stats.withPrices.toLocaleString('en-GB')}</td></tr>
-            <tr><th>With a complete price set (test, entry aid, premium aid)</th><td className="num">{stats.completeSets.toLocaleString('en-GB')}</td></tr>
+            <tr><th>With a complete price set (entry and premium aid prices)</th><td className="num">{stats.completeSets.toLocaleString('en-GB')}</td></tr>
+            <tr><th>Checked, no complete set (some prices, or none)</th><td className="num">{(stats.partialPrices + stats.checkedNoPrices).toLocaleString('en-GB')}</td></tr>
             <tr><th>Checked, some prices but no complete set</th><td className="num">{stats.partialPrices.toLocaleString('en-GB')}</td></tr>
             <tr><th>Checked, and the clinic publishes no price</th><td className="num">{stats.checkedNoPrices.toLocaleString('en-GB')}</td></tr>
             <tr><th>Not checked yet</th><td className="num">{stats.unchecked.toLocaleString('en-GB')}</td></tr>
@@ -84,7 +85,7 @@ export default function OurDataPage() {
           <li><strong>postcodes.io</strong> (Open Government Licence) for postcode coordinates where the open-data record has none, so distances are ours rather than Google&apos;s.</li>
           <li><strong>CQC</strong> (planned, daily API under OGL): every registered location, registration start and end dates, regulated activities, ratings. Not yet connected.</li>
           <li><strong>NHS England Directory of Healthcare Services API</strong> (planned): NHS organisations and service listings. Not yet connected.</li>
-          <li><strong>HCPC register</strong> (planned): whether a named dispenser is registered. Not yet connected.</li>
+          <li><strong>HCPC register</strong> (read 21 December 2026): the registration numbers held by named dispensers at ten London postcodes. Shown only on those clinic pages, as a name, a registration number and the date the register data was valid. No page says a clinic is verified or unverified.</li>
         </ul>
         <p>
           We do not use Google Maps content. Place identifiers may be cached, but coordinates, names and
