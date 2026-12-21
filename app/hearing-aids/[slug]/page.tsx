@@ -44,7 +44,19 @@ export default async function AidModelPage({ params }: { params: Promise<{ slug:
         <h1>{model.brand} {model.model} prices</h1>
         <p className="lede" style={{ marginTop: 10 }}>
           {clinics.length} clinics publish a price for this model
-          {prices.length > 0 && <>, from {money(prices[0])} to {money(prices[prices.length - 1])}</>}.
+          {prices.length > 0 && (
+            <>
+              {prices[0] === prices[prices.length - 1]
+                ? `, all at ${money(prices[0])}`
+                : `, from ${money(prices[0])} to ${money(prices[prices.length - 1])}`}
+            </>
+          )}
+          .
+        </p>
+        <p className="small muted" style={{ marginTop: 8, maxWidth: '62ch' }}>
+          Each price is exactly what the clinic publishes. Where a clinic does not say whether the
+          price is for one aid or a pair, we show the number and say the basis is not stated; we never
+          convert it.
         </p>
 
         <ul className="results" style={{ marginTop: 22 }}>

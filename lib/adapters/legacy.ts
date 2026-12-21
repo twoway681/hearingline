@@ -113,6 +113,9 @@ function tierIn(label: string): string | null {
 }
 
 function brandModelIn(label: string): { brand: string | null; model: string | null } {
+  // A tier price that merely names example models is not a price for that model,
+  // so it must not count towards a model page.
+  if (/examples? include|such as|\be\.g\.\b/i.test(label)) return { brand: null, model: null };
   for (const b of BRANDS) {
     const idx = label.toLowerCase().indexOf(b.toLowerCase());
     if (idx === -1) continue;
