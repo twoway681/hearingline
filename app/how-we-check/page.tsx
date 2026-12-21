@@ -80,8 +80,8 @@ export default function HowWeCheckPage() {
         <p>
           Most hearing clinics are not CQC registered, and that is the law rather than a gap in our
           data. Hearing needs assessments, and the supply and fitting of hearing aids, are exempt from
-          CQC registration when they are carried out by, or under the supervision of, a registered
-          hearing aid dispenser.
+          CQC registration for adults when they are carried out by, or under the supervision of, a
+          registered hearing aid dispenser.
         </p>
         <p>
           So we do not use CQC registration as a badge. We show it where a clinic has it - for
