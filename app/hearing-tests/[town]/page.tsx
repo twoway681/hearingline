@@ -1,0 +1,93 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getDataset, getTown } from '@/lib/dataset';
+import { ResultCard } from '@/components/ResultCard';
+import { money } from '@/lib/format';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ town: string }> }): Promise<Metadata> {
+  const { town } = await params;
+  const t = getTown(town);
+  if (!t || !t.hasHub) return { title: 'Town not found' };
+  return {
+    title: `Hearing tests in ${t.town}`,
+    description: `Every hearing clinic we list in ${t.town}, with published prices, NHS availability and checked dates.`,
+  };
+}
+
+export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
+  const { town } = await params;
+  const t = getTown(town);
+  if (!t || !t.hasHub) notFound();
+
+  const ds = getDataset();
+  const withPrices = t.clinics.filter((c) => c.priceSummary.fromPair != null);
+  const cheapest = withPrices.length
+    ? Math.min(...withPrices.map((c) => c.priceSummary.fromPair!))
+    : null;
+  const freeTests = t.clinics.filter((c) => c.priceSummary.testIsFree).length;
+  const nhs = t.clinics.filter((c) => c.nhs.available === true).length;
+  const nearbyTowns = t.county
+    ? ds.towns
+        .filter((x) => x.hasHub && x.county === t.county && x.slug !== t.slug)
+        .sort((a, b) => b.clinics.length - a.clinics.length)
+        .slice(0, 6)
+    : [];
+
+  return (
+    <div className="wrap">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        {t.county && t.county !== t.town && (
+          <>
+            <Link href={`/${ds.counties.find((c) => c.county === t.county)?.slug ?? 'search'}`}>{t.county}</Link>
+            <span>/</span>
+          </>
+        )}
+        <span>{t.town}</span>
+      </nav>
+
+      <div className="profile">
+        <div style={{ paddingBottom: 22, borderBottom: '1px solid var(--line)' }}>
+          <h1>Hearing tests in {t.town}</h1>
+          <p className="lede" style={{ marginTop: 10, fontSize: 16 }}>
+            {t.clinics.length} clinics listed
+            {withPrices.length > 0 && <> · {withPrices.length} publish a pair price{cheapest != null && <>, from {money(cheapest)}</>}</>}
+            {freeTests > 0 && <> · {freeTests} advertise a free test</>}
+            {nhs > 0 && <> · {nhs} offer NHS hearing aids</>}.
+          </p>
+          <p className="small muted" style={{ marginTop: 8 }}>
+            Ordered by how complete the record is, then how recently the prices were checked. Clinics
+            cannot pay for a position.{' '}
+            <Link href={`/search?postcode=${encodeURIComponent(t.clinics[0]?.postcode ?? '')}&radius=5`} style={{ color: 'var(--accent)' }}>
+              Search this area with a radius
+            </Link>
+          </p>
+        </div>
+
+        <ul className="results" style={{ marginTop: 22 }}>
+          {t.clinics.map((c) => (
+            <li key={c.locationId}>
+              <ResultCard clinic={c} miles={null} />
+            </li>
+          ))}
+        </ul>
+
+        {nearbyTowns.length > 0 && (
+          <section className="panel" style={{ marginTop: 28 }}>
+            <h2>Other towns in {t.county}</h2>
+            <div className="town-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+              {nearbyTowns.map((x) => (
+                <Link key={x.slug} href={`/hearing-tests/${x.slug}`}>
+                  <span>{x.town}</span>
+                  <span>{x.clinics.length}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

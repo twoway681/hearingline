@@ -1,0 +1,60 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getDataset } from '@/lib/dataset';
+import { ResultCard } from '@/components/ResultCard';
+import { money } from '@/lib/format';
+
+export const dynamic = 'force-dynamic';
+
+/**
+ * Aid price guide: /hearing-aids/<brand>-<model>.
+ * Only generated where 10 or more clinics price that model. With the interim
+ * dataset no model reaches the threshold, so no page exists yet.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const m = getDataset().aidModels.find((x) => x.slug === slug);
+  if (!m) return { title: 'Not found' };
+  return { title: `${m.brand} ${m.model} prices` };
+}
+
+export default async function AidModelPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const ds = getDataset();
+  const model = ds.aidModels.find((m) => m.slug === slug);
+  if (!model) notFound();
+
+  const clinics = ds.clinics.filter((c) =>
+    c.prices.some((p) => p.brand === model.brand && p.model === model.model),
+  );
+  const prices = clinics
+    .flatMap((c) => c.prices.filter((p) => p.brand === model.brand && p.model === model.model).map((p) => p.amount))
+    .sort((a, b) => a - b);
+
+  return (
+    <div className="wrap">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/search">UK</Link>
+        <span>/</span>
+        <span>{model.brand} {model.model}</span>
+      </nav>
+
+      <div className="profile">
+        <h1>{model.brand} {model.model} prices</h1>
+        <p className="lede" style={{ marginTop: 10 }}>
+          {clinics.length} clinics publish a price for this model
+          {prices.length > 0 && <>, from {money(prices[0])} to {money(prices[prices.length - 1])}</>}.
+        </p>
+
+        <ul className="results" style={{ marginTop: 22 }}>
+          {clinics.map((c) => (
+            <li key={c.locationId}>
+              <ResultCard clinic={c} miles={null} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
