@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getDataset } from '@/lib/dataset';
 import { SITE, siteUrl, clinicHref, formatDate } from '@/lib/format';
+import { CorrectionForm } from '@/components/CorrectionForm';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -17,11 +18,7 @@ export default async function CorrectionsPage({
   const sp = await searchParams;
   const id = typeof sp.clinic === 'string' ? sp.clinic : '';
   const clinic = id ? getDataset().byId.get(id) : undefined;
-  const subject = clinic ? `Correction: ${clinic.name} (${clinic.locationId})` : 'Correction';
-  const body = clinic
-    ? `Clinic: ${clinic.name}, ${clinic.town}\nPage: ${siteUrl()}${clinicHref(clinic)}\n\nWhat is wrong:\n\nWhat it should say:\n\nA page that shows the correct information:\n`
-    : `Clinic name and town:\nPage (if you have it):\n\nWhat is wrong:\n\nWhat it should say:\n\nA page that shows the correct information:\n`;
-  const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const page = clinic ? `${siteUrl()}${clinicHref(clinic)}` : '';
 
   return (
     <div className="wrap">
@@ -47,13 +44,11 @@ export default async function CorrectionsPage({
           your work email address.
         </p>
 
-        <p>
-          <a className="btn" href={mailto}>Email a correction</a>
-        </p>
-        <p className="small muted">
-          Or write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Include the
-          clinic page URL if you have it.
-        </p>
+        <CorrectionForm
+          address={SITE.contactEmail}
+          clinicName={clinic ? `${clinic.name}, ${clinic.town}` : undefined}
+          clinicPage={page || undefined}
+        />
 
         <h2>What happens next</h2>
         <ul>

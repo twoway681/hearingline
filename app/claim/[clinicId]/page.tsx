@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getClinicByUrlId } from '@/lib/dataset';
 import { SITE, siteUrl, clinicHref, formatPostcode } from '@/lib/format';
+import { ContactActions } from '@/components/ContactActions';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,6 @@ export default async function ClaimClinicPage({ params }: { params: Promise<{ cl
 
   const subject = `Claim: ${clinic.name} (${clinic.locationId})`;
   const body = `Clinic: ${clinic.name}\nLocation id: ${clinic.locationId}\nTown: ${clinic.town}\nPage: ${siteUrl()}${clinicHref(clinic)}\n\nYour name:\nYour role at the clinic:\nWork email:\n\nDetails that are wrong or missing (address, phone, hours, prices, NHS availability):\n`;
-  const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <div className="wrap">
@@ -48,13 +48,10 @@ export default async function ClaimClinicPage({ params }: { params: Promise<{ cl
           Use your work email address so we can confirm you work at this location. We check the clinic
           against the CQC register and its own website before marking it claimed.
         </p>
-        <p>
-          <a className="btn" href={mailto}>Email this claim</a>
-        </p>
+        <ContactActions address={SITE.contactEmail} subject={subject} body={body} />
         <p className="small muted">
           The message is pre-filled with the clinic name, location id and page URL, so you only need to
-          add your name, role and email. Or write to{' '}
-          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+          add your name, role and email.
         </p>
 
         <h2>What we will change</h2>

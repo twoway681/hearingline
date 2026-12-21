@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getDataset } from '@/lib/dataset';
 import { SITE } from '@/lib/format';
+import { ContactActions } from '@/components/ContactActions';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -12,7 +13,6 @@ export default function ClaimPage() {
   const ds = getDataset();
   const subject = 'Claim a clinic profile';
   const body = `Clinic name:\nTown:\nYour name:\nYour role at the clinic:\nWork email:\n\nAnything that is wrong on the current record:\n`;
-  const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <div className="wrap">
@@ -31,13 +31,10 @@ export default function ClaimPage() {
           <li>From then on, corrections you send are applied with a new checked date, and the page shows that the clinic maintains its own record.</li>
         </ol>
 
-        <p>
-          <a className="btn" href={mailto}>Email to claim</a>
-        </p>
+        <ContactActions address={SITE.contactEmail} subject={subject} body={body} />
         <p className="small muted">
-          {ds.stats.total.toLocaleString('en-GB')} clinics listed. Write to{' '}
-          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> if you would rather not use the
-          pre-filled message.
+          {ds.stats.total.toLocaleString('en-GB')} clinics listed. The address is shown above so it
+          works even if your phone has no mail app set up.
         </p>
 
         <h2>Before you claim</h2>

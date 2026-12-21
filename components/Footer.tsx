@@ -40,7 +40,8 @@ export function Footer() {
           {formatDate(stats.lastChecked)}; at the other {stats.unchecked.toLocaleString('en-GB')} nobody
           has read the prices yet, and those cards say so. Clinic details and prices are as published by
           the clinic; confirm the price before you book. Corrections:{' '}
-          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Contains public sector
+          <span className="footer-address">{SITE.contactEmail}</span> (
+          <Link href="/corrections">send one here</Link>). Contains public sector
           information licensed under the Open Government Licence v3.0, and open-data records from
           Foursquare OS Places, Overture and their upstream providers under their own licences.
         </p>
