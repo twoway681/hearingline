@@ -13,7 +13,9 @@ export const dynamic = 'force-dynamic';
 export default function sitemap(): MetadataRoute.Sitemap {
   const BASE = siteUrl();
   const ds = getDataset();
-  const staticPages = ['/', '/how-we-check', '/corrections', '/our-data', '/for-clinics'];
+  // /all-pages is the HTML index: every town and county page in one list, so a
+  // crawler that lands on it can reach the whole directory.
+  const staticPages = ['/', '/all-pages', '/how-we-check', '/corrections', '/our-data', '/for-clinics'];
   const priced = ds.clinics.filter(isIndexableClinic);
 
   return [
