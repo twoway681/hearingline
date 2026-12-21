@@ -135,7 +135,7 @@ export default function HomePage() {
           <p className="small muted" style={{ marginTop: 16 }}>
             Town pages exist only where at least three clinics are listed. These are the towns where
             the most of those clinics publish a complete set of prices, entry aid through to premium.
-            Every other town is one click further, through its county below.
+            Every other town is one click further, through its county below or the full list of pages.
           </p>
         </div>
       </section>

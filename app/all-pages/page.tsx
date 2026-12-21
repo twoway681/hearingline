@@ -45,8 +45,8 @@ export default function AllPagesPage() {
           <h1>Every town and county page</h1>
           <p className="lede" style={{ marginTop: 10, fontSize: 16 }}>
             {townPages} town pages and {counties.length} county pages. Each town page lists its
-            clinics with the prices they publish, so any clinic price in the directory is three links
-            from here and two from the homepage.
+            clinics with the prices they publish, so from here any clinic price is two links away,
+            and from the homepage it is three.
           </p>
         </div>
 
