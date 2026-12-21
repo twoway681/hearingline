@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getDataset, getTown } from '@/lib/dataset';
 import { ResultCard } from '@/components/ResultCard';
 import { money } from '@/lib/format';
@@ -31,9 +31,17 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
 export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
   const { town } = await params;
   const t = getTown(town);
-  if (!t || !t.hasHub) notFound();
+  if (!t) notFound();
 
   const ds = getDataset();
+
+  // A town that drops below the three-clinic threshold keeps its URL working:
+  // send the reader to its county page rather than a 404. A town with no county
+  // in the record falls back to a search for its name.
+  if (!t.hasHub) {
+    const county = t.county ? ds.counties.find((c) => c.county === t.county) : undefined;
+    permanentRedirect(county ? `/${county.slug}` : `/search?q=${encodeURIComponent(t.town)}`);
+  }
   const withPrices = t.clinics.filter((c) => c.priceSummary.fromPair != null);
   const cheapest = withPrices.length
     ? Math.min(...withPrices.map((c) => c.priceSummary.fromPair!))

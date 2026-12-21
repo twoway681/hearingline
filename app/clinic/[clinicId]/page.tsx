@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getClinicByUrlId, getDataset, MIN_PRICE_ROWS_FOR_PRICE_PAGE } from '@/lib/dataset';
 import { distanceMiles } from '@/lib/geo';
 import {
@@ -17,6 +17,7 @@ import type { ClinicRecord } from '@/lib/types';
 import { isVerifiedRegistration } from '@/lib/types';
 import { practitionersForPostcode } from '@/lib/practitioners';
 import { clinicCardLines, clinicJsonLd, isIndexableClinic, socialMetadata } from '@/lib/seo';
+import { redirectForClinicId } from '@/lib/redirects';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,8 +50,13 @@ function pricePointCount(c: ClinicRecord): number {
 
 export default async function ClinicPage({ params }: { params: Promise<{ clinicId: string }> }) {
   const { clinicId } = await params;
-  const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
-  if (!clinic) notFound();
+  const urlId = decodeURIComponent(clinicId);
+  const clinic = getClinicByUrlId(urlId);
+  if (!clinic) {
+    const to = redirectForClinicId(urlId);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
 
   const ds = getDataset();
   const practitioners = practitionersForPostcode(clinic.postcode);

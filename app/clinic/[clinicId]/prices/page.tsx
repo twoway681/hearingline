@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getClinicByUrlId, MIN_PRICE_ROWS_FOR_PRICE_PAGE } from '@/lib/dataset';
 import { basisLabel, clinicHref, formatDate, money, priceRowLabel, shortDate } from '@/lib/format';
 import type { ClinicRecord } from '@/lib/types';
 import { clinicCardLines, clinicJsonLd, socialMetadata } from '@/lib/seo';
+import { redirectForClinicId } from '@/lib/redirects';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,12 @@ function pricePointCount(c: ClinicRecord): number {
 export default async function PricesPage({ params }: { params: Promise<{ clinicId: string }> }) {
   const { clinicId } = await params;
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
-  if (!clinic || pricePointCount(clinic) < MIN_PRICE_ROWS_FOR_PRICE_PAGE) notFound();
+  if (!clinic) {
+    const to = redirectForClinicId(decodeURIComponent(clinicId));
+    if (to) permanentRedirect(to);
+    notFound();
+  }
+  if (pricePointCount(clinic) < MIN_PRICE_ROWS_FOR_PRICE_PAGE) notFound();
 
   const stamp = clinic.checked.prices;
 
