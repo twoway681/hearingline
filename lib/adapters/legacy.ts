@@ -1,27 +1,30 @@
 /**
  * Adapter: interim collected dataset -> ClinicRecord.
  * ---------------------------------------------------------------------------
- * Source file: data/records.legacy.json (1,266 rows collected 20-21 Dec 2026
- * from clinic websites, plus the growth pass). This adapter is the only place
- * that knows the legacy shape. Replace it with `adaptSpine` when the CQC/NHS
- * data spine lands; nothing else in the app changes.
+ * Source file: data/records.legacy.json. Two kinds of row live in it:
+ *  - collected rows, read from a clinic's own site on 20-21 Dec 2026;
+ *  - open-data rows (2,476 of them), imported from Foursquare OS Places,
+ *    Overture, Microsoft, BrightQuery, Uberall and Meta under their licences.
+ *    Nobody has looked at their prices, so their price status is 'unknown'.
+ * This adapter is the only place that knows that shape. Replace it with
+ * `adaptSpine` when the CQC/NHS data spine lands; nothing else changes.
  *
  * Documented assumptions about this source:
- *  - `src` names the collection run: 'day1-verified' ran on 20 Dec 2026,
- *    'growth-20261221' on 21 Dec 2026. Those become the per-field checked
- *    dates. No other checked dates exist in the source.
- *  - No CQC location ids, ratings, opening hours, step-free flags, HCPC counts
- *    or model-level prices exist in this source. Those fields stay null and
- *    the UI says "not recorded yet" rather than guessing.
- *  - NHS availability is only inferred where the clinic's own site publishes
- *    an NHS hearing-care page (a URL containing "nhs" among its sources). It
- *    is never inferred from the absence of one.
- *  - Coordinates come from postcodes.io (OGL) via data/geo.json, keyed on the
- *    clinic postcode. They are ours, not Google's.
+ *  - `src` names the collection run; those become the per-field checked dates.
+ *  - 'unknown' and 'needs_browser*' mean nobody has looked, which is different
+ *    from 'checked and the clinic publishes nothing'. The record keeps that
+ *    distinction in `priceCheck` and the UI words it differently.
+ *  - No CQC ids, ratings, opening hours, step-free flags or HCPC counts exist
+ *    here. Those stay null and the UI says nothing about them.
+ *  - NHS availability is only asserted where the clinic's own site publishes an
+ *    NHS hearing-care page, never inferred from absence.
+ *  - Coordinates come from the row when the open-data source supplied them,
+ *    otherwise from postcodes.io (OGL) via data/geo.json. Never from Google.
  */
 import crypto from 'node:crypto';
 import type {
   ClinicRecord,
+  PriceCheck,
   PricePoint,
   ServiceType,
 } from '../types';
@@ -45,6 +48,14 @@ interface LegacyRow {
   entry_price: string | null;
   premium_price: string | null;
   source_urls: string[];
+  lat?: number | null;
+  lon?: number | null;
+  category?: string | null;
+  source_release?: string | null;
+  source_licence?: string | null;
+  source_datasets?: string[] | null;
+  confidence?: number | null;
+  price_note?: string | null;
   batch?: number;
   fix_batch?: number;
   merged_from?: string[];
@@ -69,6 +80,10 @@ export interface GeoFile {
 const CHECKED_BY_SRC: Record<string, string> = {
   'day1-verified': '2026-12-20',
   'growth-20261221': '2026-12-21',
+  'sw-dec21-growth': '2026-12-21',
+  'wm-growth-2026-12-21': '2026-12-21',
+  'london-growth-20261221': '2026-12-21',
+  'growth-20261221-se': '2026-12-21',
 };
 
 const GROUPS: [RegExp, string][] = [
@@ -78,6 +93,7 @@ const GROUPS: [RegExp, string][] = [
   [/scrivens/i, 'Scrivens'],
   [/leightons/i, 'Leightons'],
   [/amplifon/i, 'Amplifon'],
+  [/audika/i, 'Audika'],
   [/hidden hearing/i, 'Hidden Hearing'],
   [/house of hearing/i, 'House of Hearing'],
 ];
@@ -89,11 +105,6 @@ const BRANDS = [
 
 function normalisePostcode(pc: string): string {
   return (pc || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-}
-
-function outcodeOf(pc: string): string {
-  const p = normalisePostcode(pc);
-  return p.length > 3 ? p.slice(0, -3) : p;
 }
 
 function moneyIn(label: string): number | null {
@@ -113,8 +124,6 @@ function tierIn(label: string): string | null {
 }
 
 function brandModelIn(label: string): { brand: string | null; model: string | null } {
-  // A tier price that merely names example models is not a price for that model,
-  // so it must not count towards a model page.
   if (/examples? include|such as|\be\.g\.\b/i.test(label)) return { brand: null, model: null };
   for (const b of BRANDS) {
     const idx = label.toLowerCase().indexOf(b.toLowerCase());
@@ -168,20 +177,28 @@ function splitAddress(address: string, postcode: string): string[] {
     .map((s) => s.trim())
     .filter(Boolean);
   const pc = normalisePostcode(postcode);
-  const kept = parts.filter((p) => {
+  return parts.filter((p) => {
     const n = normalisePostcode(p);
     if (!n) return false;
     if (n === pc) return false;
     if (n.length <= 8 && /^[A-Z]{1,2}\d/.test(n) && n === pc.slice(0, n.length)) return false;
     return true;
   });
-  // a "street address" is one that is not just the town name
-  return kept;
+}
+
+function priceCheckFor(status: string, prices: PricePoint[], fromOpenData: boolean): PriceCheck {
+  if (status === 'unknown' || status.startsWith('needs_browser')) return 'unchecked';
+  // An open-data row carries no clinic-site check. Unless it arrived with prices,
+  // nobody has looked, whatever the import's status field says.
+  if (fromOpenData && prices.length === 0) return 'unchecked';
+  const hasTest = prices.some((p) => p.kind === 'test');
+  const aidPoints = prices.filter((p) => p.kind === 'aid').length;
+  if (status === 'complete' && hasTest && aidPoints >= 2) return 'complete';
+  return prices.length > 0 ? 'partial' : 'none';
 }
 
 function completenessOf(c: {
-  prices: PricePoint[];
-  completeSet: boolean;
+  priceCheck: PriceCheck;
   phone: string | null;
   website: string | null;
   addressLines: string[];
@@ -189,9 +206,13 @@ function completenessOf(c: {
 }): { score: number; missing: string[] } {
   const missing: string[] = [];
   let score = 0;
-  if (c.completeSet) score += 34;
-  else if (c.prices.length) score += 20;
-  else missing.push('prices');
+  if (c.priceCheck === 'complete') score += 34;
+  else if (c.priceCheck === 'partial') score += 22;
+  else if (c.priceCheck === 'none') score += 12;
+  else {
+    score += 4;
+    missing.push('prices not checked');
+  }
   if (c.phone) score += 16;
   else missing.push('phone');
   if (c.website) score += 10;
@@ -200,7 +221,7 @@ function completenessOf(c: {
   else missing.push('street address');
   if (c.lat != null) score += 10;
   else missing.push('coordinates');
-  score += 15; // every record carries a name, town and source trail
+  score += 15;
   return { score: Math.min(100, score), missing };
 }
 
@@ -211,9 +232,11 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
   for (const row of rows) {
     const postcode = normalisePostcode(row.postcode) || null;
     const geo = postcode ? geoFile.postcodes[postcode] ?? null : null;
-    const checkedAt = CHECKED_BY_SRC[row.src] ?? '2026-12-20';
+    const checkedAt = CHECKED_BY_SRC[row.src] ?? null;
     const sources = (row.source_urls || []).filter(Boolean);
     const nhsSource = sources.find((u) => /nhs/i.test(u)) ?? null;
+    const fromOpenData = row.src === 'open-data';
+    const dataset = (row.source_datasets || []).filter(Boolean).join(', ') || null;
 
     const test = parsePrice(row.test_price, 'test');
     const entry = parsePrice(row.entry_price, 'aid');
@@ -226,8 +249,18 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
     const unstated = aidPrices.filter((p) => p.basis === 'unknown').map((p) => p.amount);
     const modelPricePoints = aidPrices.filter((p) => p.model).length;
 
-    const services: ServiceType[] = ['hearing-test'];
-    if (aidPrices.length) services.push('hearing-aids');
+    const priceCheck = priceCheckFor(row.price_status, prices, fromOpenData);
+    const priceCheckNote =
+      row.price_status === 'needs_browser' || row.price_status === 'needs_browser_render'
+        ? 'This chain publishes its prices through a script the collector could not read. Nobody has read them yet.'
+        : row.price_status === 'unknown'
+          ? 'Imported from open data. Nobody has read this clinic\u2019s prices yet.'
+          : row.price_note || null;
+
+    const services: ServiceType[] = ['hearing-aids'];
+    if (row.category === 'Hearing clinic (audiology)' || row.category == null || test) {
+      services.unshift('hearing-test');
+    }
 
     const group = groupFor(row.name);
     const idSeed = `${row.name}|${postcode ?? ''}|${row.town}`;
@@ -235,7 +268,9 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
     const baseSlug = slugify(row.name).slice(0, 64).replace(/-+$/, '');
 
     const addressLines = splitAddress(row.address, row.postcode || '');
-    const completeSet = Boolean(test && entry && premium && row.price_status === 'complete');
+    const lat = typeof row.lat === 'number' ? row.lat : geo?.lat ?? null;
+    const lng = typeof row.lon === 'number' ? row.lon : geo?.lng ?? null;
+    const completeSet = priceCheck === 'complete';
 
     const record: ClinicRecord = {
       locationId,
@@ -246,8 +281,8 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
       town: row.town,
       county: countyFromGeo(geo),
       postcode,
-      lat: geo?.lat ?? null,
-      lng: geo?.lng ?? null,
+      lat,
+      lng,
       phone: row.phone || null,
       website: row.website || null,
       openingHours: null,
@@ -266,6 +301,8 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
       },
       services,
       prices,
+      priceCheck,
+      priceCheckNote,
       priceSummary: {
         testAmount: test ? test.amount : null,
         testIsFree: Boolean(test && test.amount === 0),
@@ -286,26 +323,39 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
       },
       nextAppointment: null,
       checked: {
-        prices: prices.length
-          ? { checkedAt, sourceUrl: sources[0] ?? row.website ?? null, publisher: 'clinic website' }
-          : null,
-        contact: {
-          checkedAt,
-          sourceUrl: row.website || sources[0] || null,
-          publisher: 'clinic website',
-        },
+        prices:
+          prices.length > 0
+            ? fromOpenData
+              ? { checkedAt: '2026-12-21', sourceUrl: null, publisher: 'open data' }
+              : checkedAt
+                ? { checkedAt, sourceUrl: sources[0] ?? row.website ?? null, publisher: 'clinic website' }
+                : null
+            : null,
+        contact: checkedAt
+          ? { checkedAt, sourceUrl: row.website || sources[0] || null, publisher: 'clinic website' }
+          : fromOpenData
+            ? {
+                checkedAt: '2026-12-21',
+                sourceUrl: null,
+                publisher: dataset ? `open data (${dataset})` : 'open data',
+              }
+            : null,
         hours: null,
         regulator: null,
       },
       sources,
+      provenance: {
+        dataset,
+        release: row.source_release || null,
+        licence: row.source_licence || null,
+      },
       claimed: { claimed: false, verifiedAt: null },
       status: row.closed ? 'closed' : 'open',
       dataQuality: { completeness: 0, missing: [] },
     };
 
     const dq = completenessOf({
-      prices,
-      completeSet,
+      priceCheck,
       phone: record.phone,
       website: record.website,
       addressLines,
@@ -313,7 +363,6 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
     });
     record.dataQuality = { completeness: dq.score, missing: dq.missing };
 
-    // unique slugs: same clinic name can appear in different towns
     const n = (seenSlugs.get(baseSlug) ?? 0) + 1;
     seenSlugs.set(baseSlug, n);
     if (n > 1) record.slug = `${baseSlug}-${record.locationId.slice(-4)}`;

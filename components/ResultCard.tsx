@@ -20,6 +20,7 @@ export function ResultCard({ clinic, miles }: { clinic: ClinicRecord; miles: num
   const href = clinicHref(clinic);
   const hasPricePage = pricePointCount(clinic) >= MIN_PRICE_ROWS_FOR_PRICE_PAGE;
   const checked = clinic.checked.prices ?? clinic.checked.contact;
+  const unchecked = clinic.priceCheck === 'unchecked';
   const where = [distanceLabel(miles), clinic.town, formatPostcode(clinic.postcode)]
     .filter(Boolean)
     .join(' · ');
@@ -74,10 +75,18 @@ export function ResultCard({ clinic, miles }: { clinic: ClinicRecord; miles: num
           {clinic.priceSummary.completeSet && <li className="pill">Full price list</li>}
         </ul>
 
-        {checked && (
+        {unchecked ? (
+          <p className="provenance">
+            <span>Added from {clinic.provenance.dataset ?? 'open data'}</span>
+            <span className="sep">·</span>
+            <Link href="/our-data">What this means</Link>
+          </p>
+        ) : checked ? (
           <p className="provenance">
             <span>
-              {clinic.checked.prices ? 'Prices' : 'Details'} checked {shortDate(checked.checkedAt)}
+              {checked.publisher.startsWith('open data')
+                ? `Prices from open data, imported ${shortDate(checked.checkedAt)}`
+                : `${clinic.checked.prices || clinic.priceCheck === 'none' ? 'Prices' : 'Details'} checked ${shortDate(checked.checkedAt)}`}
             </span>
             <span className="sep">·</span>
             {checked.sourceUrl ? (
@@ -88,7 +97,7 @@ export function ResultCard({ clinic, miles }: { clinic: ClinicRecord; miles: num
               <span>Source: {checked.publisher}</span>
             )}
           </p>
-        )}
+        ) : null}
       </div>
 
       <div className="card-actions">

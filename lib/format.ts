@@ -69,6 +69,9 @@ export function pricePageHref(c: ClinicRecord): string {
 /** Human price line for a card: test first, then aids. */
 export function priceLine(c: ClinicRecord): string {
   const p = c.priceSummary;
+  // "Not checked yet" and "checked, nothing published" are different facts and
+  // must never read the same.
+  if (c.priceCheck === 'unchecked') return 'Prices not checked yet';
   const parts: string[] = [];
   if (p.testIsFree) parts.push('Hearing test free');
   else if (p.testAmount != null) parts.push(`Hearing test ${money(p.testAmount)}`);
@@ -86,7 +89,7 @@ export function priceLine(c: ClinicRecord): string {
     parts.push(`Hearing aids from ${money(lo)} (basis not stated)`);
   }
 
-  if (!parts.length) return 'No prices published';
+  if (!parts.length) return c.priceCheck === 'none' ? 'No prices published' : 'Prices not checked yet';
   return parts.join(' · ');
 }
 

@@ -33,12 +33,17 @@ function build(): Dataset {
   // towns
   const townMap = new Map<string, TownIndex>();
   for (const c of clinics) {
-    const key = c.town.trim();
-    if (!key) continue;
+    const display = c.town.trim().replace(/\s+/g, ' ');
+    if (!display) continue;
+    // Case and spacing are noise in the sources: "LONDON" and "London" are one town.
+    const key = display.toLowerCase();
     let t = townMap.get(key);
     if (!t) {
-      t = { slug: slugify(key), town: key, county: c.county, clinics: [], hasHub: false };
+      t = { slug: slugify(display), town: display, county: c.county, clinics: [], hasHub: false };
       townMap.set(key, t);
+    } else if (t.town === t.town.toUpperCase() && display !== display.toUpperCase()) {
+      t.town = display;
+      t.slug = slugify(display);
     }
     if (!t.county && c.county) t.county = c.county;
     t.clinics.push(c);
@@ -106,7 +111,11 @@ function build(): Dataset {
     .sort((a, b) => b.pricePoints - a.pricePoints);
 
   const withPrices = clinics.filter((c) => c.priceSummary.aidPricePoints > 0 || c.priceSummary.testAmount != null).length;
-  const completeSets = clinics.filter((c) => c.priceSummary.completeSet).length;
+  const completeSets = clinics.filter((c) => c.priceCheck === 'complete').length;
+  const partialPrices = clinics.filter((c) => c.priceCheck === 'partial').length;
+  const checkedNoPrices = clinics.filter((c) => c.priceCheck === 'none').length;
+  const unchecked = clinics.filter((c) => c.priceCheck === 'unchecked').length;
+  const checkedRecords = clinics.length - unchecked;
   const withNhs = clinics.filter((c) => c.nhs.available === true).length;
   const withCoordinates = clinics.filter((c) => c.lat != null).length;
   const townHubs = towns.filter((t) => t.hasHub).length;
@@ -138,6 +147,10 @@ function build(): Dataset {
       total: clinics.length,
       withPrices,
       completeSets,
+      partialPrices,
+      checkedNoPrices,
+      unchecked,
+      checkedRecords,
       withNhs,
       withCoordinates,
       townHubs,

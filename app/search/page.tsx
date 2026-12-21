@@ -59,9 +59,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <p className="rule">
             Ordered by <strong>how complete the record is</strong>, then <strong>distance</strong>, then{' '}
             <strong>how recently the prices were checked</strong>. Clinics cannot pay for a position.
-            {result.origin && result.origin.precision === 'outcode' && (
-              <> Distances are from the centre of the {result.origin.label} district.</>
-            )}
           </p>
 
           <div className="sort-row" style={{ marginBottom: 16 }}>

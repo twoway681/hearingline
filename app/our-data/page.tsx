@@ -33,18 +33,55 @@ export default function OurDataPage() {
             <tr><th>With coordinates</th><td className="num">{stats.withCoordinates.toLocaleString('en-GB')}</td></tr>
             <tr><th>With any published price</th><td className="num">{stats.withPrices.toLocaleString('en-GB')}</td></tr>
             <tr><th>With a complete price set (test, entry aid, premium aid)</th><td className="num">{stats.completeSets.toLocaleString('en-GB')}</td></tr>
+            <tr><th>Checked, some prices but no complete set</th><td className="num">{stats.partialPrices.toLocaleString('en-GB')}</td></tr>
+            <tr><th>Checked, and the clinic publishes no price</th><td className="num">{stats.checkedNoPrices.toLocaleString('en-GB')}</td></tr>
+            <tr><th>Not checked yet</th><td className="num">{stats.unchecked.toLocaleString('en-GB')}</td></tr>
             <tr><th>Where the clinic publishes NHS hearing care</th><td className="num">{stats.withNhs.toLocaleString('en-GB')}</td></tr>
             <tr><th>Towns with three or more clinics</th><td className="num">{stats.townHubs.toLocaleString('en-GB')}</td></tr>
             <tr><th>Counties and districts</th><td className="num">{stats.counties.toLocaleString('en-GB')}</td></tr>
             <tr><th>Snapshot</th><td>{formatDate(stats.snapshot)}</td></tr>
-            <tr><th>Oldest unchecked fact</th><td>Everything was checked on 20 or 21 December 2026</td></tr>
+            <tr><th>Oldest checked fact</th><td>20 December 2026</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Price status, in full</h2>
+        <p>
+          Four states, and the difference between the last two is the one that matters: a clinic whose
+          prices we have read and found unpublished is not the same as a clinic nobody has looked at.
+        </p>
+        <table>
+          <thead>
+            <tr><th>State</th><th>Records</th><th>What the card says</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Complete price set: hearing test, entry aid and premium aid all published</td>
+              <td className="num">{stats.completeSets.toLocaleString('en-GB')}</td>
+              <td>The prices, with the date checked and a link to the source</td>
+            </tr>
+            <tr>
+              <td>Some prices, not a complete set</td>
+              <td className="num">{stats.partialPrices.toLocaleString('en-GB')}</td>
+              <td>Whatever the clinic publishes, with the date checked</td>
+            </tr>
+            <tr>
+              <td>Checked, and no price published</td>
+              <td className="num">{stats.checkedNoPrices.toLocaleString('en-GB')}</td>
+              <td>&quot;No prices published&quot;, with the date we looked</td>
+            </tr>
+            <tr>
+              <td>Not checked yet (open-data imports, and chains whose prices only render by script)</td>
+              <td className="num">{stats.unchecked.toLocaleString('en-GB')}</td>
+              <td>&quot;Prices not checked yet&quot;, with where the record came from</td>
+            </tr>
           </tbody>
         </table>
 
         <h2>Where it comes from</h2>
         <ul>
           <li><strong>Clinic websites</strong> (interim source, {stats.total.toLocaleString('en-GB')} records). Name, address, phone, hearing test price, entry and premium hearing aid prices. Each record keeps the URLs it was read from, and each price shows the date it was read.</li>
-          <li><strong>postcodes.io</strong> (Open Government Licence) for postcode coordinates, so distances are ours rather than Google&apos;s.</li>
+          <li><strong>Open data</strong> ({stats.unchecked.toLocaleString('en-GB')} records imported, mostly from Foursquare OS Places, Overture and its upstream providers Microsoft, BrightQuery, Uberall and Meta, under the CDLA-Permissive-2.0 and Apache-2.0 licences). These give the name, address, phone, website and coordinates. They carry no prices, because nobody has read the clinic&apos;s own page yet, and the card says so rather than calling the clinic price-less.</li>
+          <li><strong>postcodes.io</strong> (Open Government Licence) for postcode coordinates where the open-data record has none, so distances are ours rather than Google&apos;s.</li>
           <li><strong>CQC</strong> (planned, daily API under OGL): every registered location, registration start and end dates, regulated activities, ratings. Not yet connected.</li>
           <li><strong>NHS England Directory of Healthcare Services API</strong> (planned): NHS organisations and service listings. Not yet connected.</li>
           <li><strong>HCPC register</strong> (planned): whether a named dispenser is registered. Not yet connected.</li>

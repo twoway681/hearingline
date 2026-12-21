@@ -21,7 +21,8 @@ export default function HomePage() {
           <p className="lede">
             Most UK clinics will not tell you what a hearing aid costs until you are sitting in the
             room. This directory records the prices clinics publish themselves, stamps each one with
-            the date it was checked, and links to where it came from.
+            the date it was checked, and links to where it came from. Where nobody has read a clinic's
+            prices yet, the card says that instead of pretending the clinic publishes nothing.
           </p>
 
           <SearchForm />
@@ -44,12 +45,12 @@ export default function HomePage() {
               <span>with a complete price set</span>
             </div>
             <div>
-              <strong className="num">{stats.townHubs.toLocaleString('en-GB')}</strong>
-              <span>towns with 3 or more clinics</span>
+              <strong className="num">{stats.checkedRecords.toLocaleString('en-GB')}</strong>
+              <span>with prices checked</span>
             </div>
             <div>
-              <strong className="num">{formatDate(stats.lastChecked)}</strong>
-              <span>last checked</span>
+              <strong className="num">{stats.unchecked.toLocaleString('en-GB')}</strong>
+              <span>not checked yet</span>
             </div>
           </div>
         </div>

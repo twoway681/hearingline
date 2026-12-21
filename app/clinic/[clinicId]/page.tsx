@@ -67,7 +67,18 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
 
   const checked = clinic.checked.prices ?? clinic.checked.contact;
   const facts: { label: string; value: React.ReactNode; when?: string | null }[] = [
-    { label: 'Prices published', value: clinic.checked.prices ? 'Yes' : 'None found', when: clinic.checked.prices?.checkedAt },
+    {
+      label: 'Prices published',
+      value:
+        clinic.priceCheck === 'complete'
+          ? 'Yes, complete set'
+          : clinic.priceCheck === 'partial'
+            ? 'Some prices'
+            : clinic.priceCheck === 'none'
+              ? 'None found'
+              : 'Not checked yet',
+      when: clinic.checked.prices?.checkedAt ?? null,
+    },
     { label: 'Hearing test price', value: clinic.priceSummary.testLabel ? 'Yes' : 'Not published', when: clinic.checked.prices?.checkedAt },
     { label: 'Phone number', value: clinic.phone ? 'Yes' : 'Not published', when: clinic.checked.contact?.checkedAt },
     { label: 'Website', value: clinic.website ? 'Yes' : 'None found', when: clinic.checked.contact?.checkedAt },
@@ -172,11 +183,24 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
             )}
           </h2>
 
-          {clinic.prices.length === 0 ? (
+          {clinic.priceCheck === 'unchecked' ? (
+            <div className="note-box" style={{ maxWidth: '70ch' }}>
+              <strong>Prices not checked yet.</strong>{' '}
+              {clinic.priceCheckNote ?? 'Nobody has read this clinic\u2019s prices yet.'} We list the
+              clinic because it exists; we do not say it publishes nothing, because nobody has looked.
+              {clinic.provenance.dataset && (
+                <>
+                  {' '}Record source: {clinic.provenance.dataset}
+                  {clinic.provenance.release ? `, ${clinic.provenance.release}` : ''}
+                  {clinic.provenance.licence ? ` (${clinic.provenance.licence})` : ''}.
+                </>
+              )}
+            </div>
+          ) : clinic.prices.length === 0 ? (
             <p className="small muted" style={{ maxWidth: '62ch' }}>
-              We could not find a published price on this clinic&apos;s site when we checked
-              {checked ? ` on ${formatDate(checked.checkedAt)}` : ''}. We do not estimate. If the clinic
-              publishes one, <Link href={`/corrections?clinic=${clinic.locationId}`} style={{ color: 'var(--accent)' }}>tell us</Link>.
+              We looked at this clinic&apos;s own page{checked ? ` on ${formatDate(checked.checkedAt)}` : ''} and
+              found no published price. We do not estimate. If the clinic publishes one,{' '}
+              <Link href={`/corrections?clinic=${clinic.locationId}`} style={{ color: 'var(--accent)' }}>tell us</Link>.
             </p>
           ) : (
             <table className="prices">

@@ -27,6 +27,16 @@ export type ServiceType =
 
 export type PriceBasis = 'pair' | 'aid' | 'unknown';
 
+/**
+ * What we know about a record's prices.
+ *  - 'complete'  test, entry and premium prices all published
+ *  - 'partial'   something published, not a full set
+ *  - 'none'      we looked at the clinic's own page and it publishes no price
+ *  - 'unchecked' nobody has looked yet (open-data rows, and sites whose prices
+ *                only render by script). This is not the same as 'none'.
+ */
+export type PriceCheck = 'complete' | 'partial' | 'none' | 'unchecked';
+
 export interface PricePoint {
   kind: 'test' | 'aid';
   /** Tier label as the clinic publishes it, e.g. "Essentials", "Platinum Plus". */
@@ -106,6 +116,9 @@ export interface ClinicRecord {
   services: ServiceType[];
 
   prices: PricePoint[];
+  priceCheck: PriceCheck;
+  /** Why a record is unchecked, or what a checked record's page said. */
+  priceCheckNote: string | null;
   priceSummary: {
     testAmount: number | null;
     testIsFree: boolean;
@@ -138,6 +151,12 @@ export interface ClinicRecord {
     regulator: FieldStamp | null;
   };
   sources: string[];
+  /** Where an open-data record came from, when it did not come from the clinic. */
+  provenance: {
+    dataset: string | null;
+    release: string | null;
+    licence: string | null;
+  };
   claimed: { claimed: boolean; verifiedAt: string | null };
   status: 'open' | 'closed';
 
@@ -169,6 +188,10 @@ export interface Dataset {
     total: number;
     withPrices: number;
     completeSets: number;
+    partialPrices: number;
+    checkedNoPrices: number;
+    unchecked: number;
+    checkedRecords: number;
     withNhs: number;
     withCoordinates: number;
     townHubs: number;

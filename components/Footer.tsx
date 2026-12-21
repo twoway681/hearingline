@@ -35,11 +35,14 @@ export function Footer() {
           </ul>
         </div>
         <p className="legal">
-          {stats.total.toLocaleString('en-GB')} clinic locations. Records checked{' '}
-          {formatDate(stats.lastChecked)}. Contains public sector information licensed under the Open
-          Government Licence v3.0. Clinic addresses and prices are as published by the clinic; confirm
-          the price with the clinic before you book. Corrections:{' '}
-          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+          {stats.total.toLocaleString('en-GB')} clinic locations. Prices have been checked at{' '}
+          {stats.checkedRecords.toLocaleString('en-GB')} of them, most recently{' '}
+          {formatDate(stats.lastChecked)}; at the other {stats.unchecked.toLocaleString('en-GB')} nobody
+          has read the prices yet, and those cards say so. Clinic details and prices are as published by
+          the clinic; confirm the price before you book. Corrections:{' '}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Contains public sector
+          information licensed under the Open Government Licence v3.0, and open-data records from
+          Foursquare OS Places, Overture and their upstream providers under their own licences.
         </p>
       </div>
     </footer>
