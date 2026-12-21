@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCounty } from '@/lib/dataset';
-import { canonical } from '@/lib/seo';
+import { socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,10 +10,21 @@ export async function generateMetadata({ params }: { params: Promise<{ county: s
   const { county } = await params;
   const c = getCounty(county);
   if (!c) return { title: 'Not found' };
+  const title = `Hearing aid prices and hearing clinics in ${c.county}`;
+  const description = `Every town in ${c.county} with hearing clinics to compare, the prices they publish, and the date each price was checked.`;
+  const priced = c.towns.flatMap((t) => t.clinics).filter((x) => x.priceSummary.fromPair != null);
+  const sub = priced.length
+    ? `${priced.length} clinics publish a pair price`
+    : `${c.clinicCount} clinics across ${c.towns.length} towns`;
   return {
-    title: `Hearing aid prices and hearing clinics in ${c.county}`,
-    description: `Every town in ${c.county} with hearing clinics to compare, the prices they publish, and the date each price was checked.`,
-    alternates: { canonical: canonical(`/${c.slug}`) },
+    title,
+    description,
+    ...socialMetadata({
+      title,
+      description,
+      path: `/${c.slug}`,
+      card: { title: `Hearing clinics in ${c.county}`, sub, kind: 'page' },
+    }),
     robots: { index: true, follow: true },
   };
 }

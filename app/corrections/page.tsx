@@ -1,13 +1,18 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { canonical } from '@/lib/seo';
+import { socialMetadata } from '@/lib/seo';
 import { getDataset } from '@/lib/dataset';
 import { SITE, clinicHref, formatDate } from '@/lib/format';
 import { CorrectionForm } from '@/components/CorrectionForm';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  alternates: { canonical: canonical('/corrections') },
+  ...socialMetadata({
+    title: 'Corrections',
+    description: 'How to report a wrong price, address or phone number, and what we do about it.',
+    path: '/corrections',
+    card: { title: 'Corrections', sub: 'Report a wrong price or detail', kind: 'page' },
+  }),
   title: 'Corrections',
   description: 'How to report a wrong price, address or phone number, and what we do about it.',
 };

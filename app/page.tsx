@@ -1,12 +1,23 @@
 import Link from 'next/link';
 import { getDataset } from '@/lib/dataset';
 import { SearchForm } from '@/components/SearchForm';
-import { formatDate, siteUrl } from '@/lib/format';
+import { formatDate } from '@/lib/format';
+import { socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  alternates: { canonical: siteUrl() },
+  ...socialMetadata({
+    title: 'hearingline: UK hearing clinics, with their prices in the open',
+    description:
+      'A UK directory of hearing clinics that shows what each clinic publishes: hearing test and hearing aid prices, what was checked, and when.',
+    path: '',
+    card: {
+      title: 'Hearing tests and hearing aid prices, in the open',
+      sub: 'Every price checked, dated and sourced',
+      kind: 'page',
+    },
+  }),
 };
 
 export default function HomePage() {

@@ -8,12 +8,19 @@ import { ResultCard } from '@/components/ResultCard';
 import { Pagination } from '@/components/Pagination';
 import { SearchForm } from '@/components/SearchForm';
 import { plural } from '@/lib/format';
+import { socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Find a hearing clinic',
   description: 'Search UK hearing clinics by postcode, service, price band and NHS availability.',
+  ...socialMetadata({
+    title: 'Find a hearing clinic',
+    description: 'Search UK hearing clinics by postcode, service, price band and NHS availability.',
+    path: '/search',
+    card: { title: 'Find a hearing clinic', sub: 'Search by postcode, price and NHS', kind: 'page' },
+  }),
   robots: { index: false, follow: true },
 };
 

@@ -1,12 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { canonical } from '@/lib/seo';
+import { socialMetadata } from '@/lib/seo';
 import { getDataset } from '@/lib/dataset';
 import { formatDate } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  alternates: { canonical: canonical('/our-data') },
+  ...socialMetadata({
+    title: 'Our data',
+    description: 'Where hearingline data comes from, what it covers, what it does not, and how it is licensed.',
+    path: '/our-data',
+    card: { title: 'Our data', sub: 'What we hold, and what we do not', kind: 'page' },
+  }),
   title: 'Our data',
   description: 'Where hearingline data comes from, what it covers, what it does not, and how it is licensed.',
 };

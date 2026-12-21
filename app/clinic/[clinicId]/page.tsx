@@ -16,7 +16,7 @@ import {
 import type { ClinicRecord } from '@/lib/types';
 import { isVerifiedRegistration } from '@/lib/types';
 import { practitionersForPostcode } from '@/lib/practitioners';
-import { clinicJsonLd, isIndexableClinic, canonical } from '@/lib/seo';
+import { clinicCardLines, clinicJsonLd, isIndexableClinic, socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,12 +25,20 @@ export async function generateMetadata({ params }: { params: Promise<{ clinicId:
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
   if (!clinic) return { title: 'Clinic not found' };
   const indexable = isIndexableClinic(clinic);
+  const title = `${clinic.name}, ${clinic.town}: hearing test and hearing aid prices`;
+  const description = indexable
+    ? `Hearing test and hearing aid prices published by ${clinic.name} in ${clinic.town}, with the source and the date each price was checked.`
+    : `${clinic.name} in ${clinic.town}: address, phone and what we have checked. No published prices recorded.`;
+  const { sub, meta } = clinicCardLines(clinic);
   return {
-    title: `${clinic.name}, ${clinic.town}: hearing test and hearing aid prices`,
-    description: indexable
-      ? `Hearing test and hearing aid prices published by ${clinic.name} in ${clinic.town}, with the source and the date each price was checked.`
-      : `${clinic.name} in ${clinic.town}: address, phone and what we have checked. No published prices recorded.`,
-    alternates: { canonical: canonical(clinicHref(clinic)) },
+    title,
+    description,
+    ...socialMetadata({
+      title,
+      description,
+      path: clinicHref(clinic),
+      card: { title: clinic.name, sub, meta, kind: 'clinic' },
+    }),
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
   };
 }

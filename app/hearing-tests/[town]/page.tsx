@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDataset, getTown } from '@/lib/dataset';
 import { ResultCard } from '@/components/ResultCard';
 import { money } from '@/lib/format';
-import { canonical } from '@/lib/seo';
+import { socialMetadata, townCardLines, townJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,10 +12,18 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
   const { town } = await params;
   const t = getTown(town);
   if (!t || !t.hasHub) return { title: 'Town not found' };
+  const title = `Hearing aid and hearing test prices in ${t.town}`;
+  const description = `Hearing clinics in ${t.town}: the prices each one publishes, which offer free hearing tests, which offer NHS hearing aids, and the date every price was checked.`;
+  const { sub, meta } = townCardLines(t);
   return {
-    title: `Hearing aid and hearing test prices in ${t.town}`,
-    description: `Hearing clinics in ${t.town}: the prices each one publishes, which offer free hearing tests, which offer NHS hearing aids, and the date every price was checked.`,
-    alternates: { canonical: canonical(`/hearing-tests/${t.slug}`) },
+    title,
+    description,
+    ...socialMetadata({
+      title,
+      description,
+      path: `/hearing-tests/${t.slug}`,
+      card: { title: `Hearing tests in ${t.town}`, sub, meta, kind: 'town' },
+    }),
     robots: { index: true, follow: true },
   };
 }
@@ -41,6 +49,10 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
 
   return (
     <div className="wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(townJsonLd(t, `/hearing-tests/${t.slug}`)) }}
+      />
       <nav className="crumbs" aria-label="Breadcrumb">
         {t.county && t.county !== t.town && (
           <>

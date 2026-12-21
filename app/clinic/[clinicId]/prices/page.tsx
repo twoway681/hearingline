@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getClinicByUrlId, MIN_PRICE_ROWS_FOR_PRICE_PAGE } from '@/lib/dataset';
 import { basisLabel, clinicHref, formatDate, money, priceRowLabel, shortDate } from '@/lib/format';
 import type { ClinicRecord } from '@/lib/types';
-import { clinicJsonLd, canonical } from '@/lib/seo';
+import { clinicCardLines, clinicJsonLd, socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,10 +12,18 @@ export async function generateMetadata({ params }: { params: Promise<{ clinicId:
   const { clinicId } = await params;
   const clinic = getClinicByUrlId(decodeURIComponent(clinicId));
   if (!clinic) return { title: 'Clinic not found' };
+  const title = `${clinic.name}, ${clinic.town}: hearing aid prices`;
+  const description = `Every price ${clinic.name} in ${clinic.town} publishes, with the source and the date it was checked.`;
+  const { sub, meta } = clinicCardLines(clinic);
   return {
-    title: `${clinic.name}, ${clinic.town}: hearing aid prices`,
-    description: `Every price ${clinic.name} in ${clinic.town} publishes, with the source and the date it was checked.`,
-    alternates: { canonical: canonical(`${clinicHref(clinic)}/prices`) },
+    title,
+    description,
+    ...socialMetadata({
+      title,
+      description,
+      path: `${clinicHref(clinic)}/prices`,
+      card: { title: clinic.name, sub: sub ?? 'Every published price', meta, kind: 'clinic' },
+    }),
     robots: { index: true, follow: true },
   };
 }

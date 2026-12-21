@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDataset } from '@/lib/dataset';
 import { ResultCard } from '@/components/ResultCard';
 import { money } from '@/lib/format';
+import { socialMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,7 +17,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const m = getDataset().aidModels.find((x) => x.slug === slug);
   if (!m) return { title: 'Not found' };
-  return { title: `${m.brand} ${m.model} prices` };
+  const title = `${m.brand} ${m.model} prices`;
+  return {
+    title,
+    ...socialMetadata({
+      title,
+      description: `What UK hearing clinics publish for the ${m.brand} ${m.model}, with the source and the date each price was checked.`,
+      path: `/hearing-aids/${m.slug}`,
+      card: { title: `${m.brand} ${m.model}`, sub: 'Prices published by UK clinics', kind: 'page' },
+    }),
+  };
 }
 
 export default async function AidModelPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getDataset } from '@/lib/dataset';
 import { SITE } from '@/lib/format';
+import { socialMetadata } from '@/lib/seo';
 import { ContactActions } from '@/components/ContactActions';
 
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,12 @@ export const metadata: Metadata = {
   title: 'Claim your profile',
   robots: { index: false, follow: true },
   description: 'Claim a hearing clinic profile to correct its details. Free, and it does not change ranking.',
+  ...socialMetadata({
+    title: 'Claim your profile',
+    description: 'Claim a hearing clinic profile to correct its details. Free, and it does not change ranking.',
+    path: '/claim',
+    card: { title: 'Claim your clinic profile', sub: 'Free, and it does not change ranking', kind: 'page' },
+  }),
 };
 
 export default function ClaimPage() {

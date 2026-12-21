@@ -1,12 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { canonical } from '@/lib/seo';
+import { socialMetadata } from '@/lib/seo';
 import { getDataset } from '@/lib/dataset';
 import { formatDate } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  alternates: { canonical: canonical('/how-we-check') },
+  ...socialMetadata({
+    title: 'How we check',
+    description: 'What hearingline records, where each fact comes from, how often it is checked, and what we will not show.',
+    path: '/how-we-check',
+    card: { title: 'How we check', sub: 'Where every fact comes from', kind: 'page' },
+  }),
   title: 'How we check',
   description: 'What hearingline records, where each fact comes from, how often it is checked, and what we will not show.',
 };
