@@ -1,0 +1,39 @@
+{
+  "about": "Every merge applied to the master dataset, kept so the redirect map can be rebuilt from scratch. Absorbed rows are the ones removed; kept is the survivor. The dataset id of a row is sha1(name|POSTCODE|town) truncated to 8 hex characters, which is what the redirect script recomputes.",
+  "merges": [
+    { "date": "2026-12-21", "kept": { "name": "Aberdeen Hearing Services", "postcode": "AB25 3XU", "town": "Aberdeen" },
+      "absorbed": [{ "name": "Aberdeen Hearing Services", "postcode": "AB25 3XQ", "town": "Aberdeen" }],
+      "evidence": "https://www.aberdeenhearingservices.co.uk/" },
+    { "date": "2026-12-21", "kept": { "name": "Lisburn Hearing Centre", "postcode": "BT28 1TH", "town": "Lisburn" },
+      "absorbed": [{ "name": "Lisburn Hearing Centre", "postcode": "BT28 1XJ", "town": "Lisburn" }],
+      "evidence": "https://lisburnhearing.com/" },
+    { "date": "2026-12-21", "kept": { "name": "Pocket Hearing", "postcode": "L1 0BE", "town": "Liverpool" },
+      "absorbed": [{ "name": "Pocket Hearing", "postcode": "L1 0AG", "town": "LIVERPOOL" }],
+      "evidence": "http://pockethearing.com/" },
+    { "date": "2026-12-21", "kept": { "name": "Swindon and Marlborough Hearing Specialists", "postcode": "SN3 1JE", "town": "Swindon" },
+      "absorbed": [{ "name": "Swindon And Marlborough Hearing Specialists", "postcode": "SN4 0UY", "town": "Swindon" }],
+      "evidence": "https://www.swindonhearing.com/" },
+    { "date": "2026-12-21", "kept": { "name": "angli-EAR Hearing And Tinnitus Solutions", "postcode": "CB22 5LZ", "town": "Cambridge" },
+      "absorbed": [{ "name": "angliEAR Hearing And Tinnitus Solutions", "postcode": "CB22 5LD", "town": "Cambridge" }],
+      "evidence": "http://www.angliearhearing.co.uk/" },
+    { "date": "2026-12-21", "kept": { "name": "Premium Care Hearing", "postcode": "RG24 8UP", "town": "BASINGSTOKE" },
+      "absorbed": [{ "name": "Premium Care Hearing", "postcode": "RG21 7NX", "town": "BASINGSTOKE" }],
+      "evidence": "https://www.premiumcarehearing.com/" },
+    { "date": "2026-12-21", "kept": { "name": "Hearing Health Hub", "postcode": "MK14 5AE", "town": "Milton Keynes" },
+      "absorbed": [{ "name": "Hearing Health Hub Ltd", "postcode": "MK15 8AG", "town": "Milton Keynes" }],
+      "evidence": "https://hearinghealthhub.co.uk/find-us/" },
+    { "date": "2026-12-21", "kept": { "name": "House of Hearing Alderley Edge", "postcode": "SK9 7TY", "town": "Alderley Edge" },
+      "absorbed": [
+        { "name": "Alderley Hearing Solutions", "postcode": "SK9 7EJ", "town": "Alderley Edge" },
+        { "name": "Alderley Hearing Solutions", "postcode": "SK9 7ES", "town": "Alderley Edge" },
+        { "name": "House of Hearing Alderley Edge", "postcode": "SK9 7EG", "town": "Alderley Edge" }
+      ],
+      "evidence": "https://www.houseofhearing.co.uk/clinics/alderley-edge" },
+    { "date": "2026-12-21", "kept": { "name": "Vons Hearing Clinic", "postcode": "HU17 8BB", "town": "Beverley" },
+      "absorbed": [{ "name": "Beverley Hearing Clinic - Vons Hearing Clinic", "postcode": "NOTPUBLISHED", "town": "Beverley" }],
+      "evidence": "data agent v7 merge log: placeholder postcode row absorbed, price fields taken from it" },
+    { "date": "2026-12-21", "kept": { "name": "Leeds Audiology Clinic", "postcode": "LS1 2PQ", "town": "Leeds" },
+      "absorbed": [{ "name": "#1 Hearing Tests Leeds | Audiologists: Leeds Audiology Clinic %", "postcode": "NOTPUBLISHED", "town": "Leeds" }],
+      "evidence": "data agent v7 merge log: placeholder postcode row absorbed, price status taken from it" }
+  ]
+}
