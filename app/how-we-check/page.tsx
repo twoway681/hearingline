@@ -76,6 +76,23 @@ export default function HowWeCheckPage() {
           already built for them.
         </div>
 
+        <h2>CQC registration</h2>
+        <p>
+          Most hearing clinics are not CQC registered, and that is the law rather than a gap in our
+          data. Hearing needs assessments, and the supply and fitting of hearing aids, are exempt from
+          CQC registration when they are carried out by, or under the supervision of, a registered
+          hearing aid dispenser.
+        </p>
+        <p>
+          So we do not use CQC registration as a badge. We show it where a clinic has it - for
+          microsuction, for diagnostics, for hospital care - and we do not treat its absence as a
+          warning sign, because for most hearing clinics its absence is normal and lawful.
+        </p>
+        <p>
+          The register that does bind an individual dispenser is the Health and Care Professions
+          Council register, and where a clinic names its dispensers we check them there.
+        </p>
+
         <h2>What a checked date means</h2>
         <p>
           It is the day someone opened the source and read the fact. It is not a promise that the
