@@ -88,7 +88,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
           {result.total === 0 ? (
             <div className="empty">
-              <h2>No clinics match {place ? `within ${state.radius} miles of ${place}` : 'those filters'}.</h2>
+              <h2>No clinics match {place ? `within ${state.radius} ${plural(state.radius, 'mile', 'miles')} of ${place}` : 'those filters'}.</h2>
               <p>
                 That is usually the radius or one filter doing the work, not an absence of clinics.
                 Try one of these:

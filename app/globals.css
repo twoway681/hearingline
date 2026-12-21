@@ -78,7 +78,7 @@ input[type="text"], input[type="search"], select {
 }
 input[type="text"]:focus, input[type="search"]:focus, select:focus { border-color: var(--accent); outline: none; }
 .searchbar input[type="text"] { width: 180px; letter-spacing: 0.02em; }
-.searchbar select { width: 130px; }
+.searchbar select { width: 150px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
