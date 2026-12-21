@@ -32,6 +32,7 @@ export function Footer() {
             <li><Link href="/how-we-check">How we check</Link></li>
             <li><Link href="/our-data">Our data and its gaps</Link></li>
             <li><Link href="/corrections">Corrections</Link></li>
+            <li><Link href="/all-pages">All town and county pages</Link></li>
           </ul>
         </div>
         <p className="legal">

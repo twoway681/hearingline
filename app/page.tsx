@@ -23,10 +23,21 @@ export const metadata = {
 export default function HomePage() {
   const ds = getDataset();
   const { stats } = ds;
-  const topTowns = [...ds.towns]
+  // Towns with the most complete price sets come first and are linked straight
+  // from here, so the pages with the most to say are one click from the front
+  // door. Everything else is two clicks away, through its county.
+  const pricedTowns = ds.towns
     .filter((t) => t.hasHub)
-    .sort((a, b) => b.clinics.length - a.clinics.length || a.town.localeCompare(b.town))
-    .slice(0, 16);
+    .map((t) => ({ t, complete: t.clinics.filter((c) => c.priceCheck === 'complete').length }))
+    .filter((x) => x.complete > 0)
+    .sort(
+      (a, b) =>
+        b.complete - a.complete || b.t.clinics.length - a.t.clinics.length || a.t.town.localeCompare(b.t.town),
+    )
+    .slice(0, 40);
+  const counties = [...ds.counties].sort(
+    (a, b) => b.clinicCount - a.clinicCount || a.county.localeCompare(b.county),
+  );
 
   return (
     <>
@@ -108,21 +119,41 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2>Towns with enough clinics to compare</h2>
-            <Link className="small" href="/search">Browse all clinics</Link>
+            <h2>Towns with the most complete price sets</h2>
+            <Link className="small" href="/all-pages">Every page</Link>
           </div>
           <div className="town-grid">
-            {topTowns.map((t) => (
+            {pricedTowns.map(({ t, complete }) => (
               <Link key={t.slug} href={`/hearing-tests/${t.slug}`}>
                 <span className="name">{t.town}</span>
-                <span>{t.clinics.length}</span>
+                <span>
+                  {complete} of {t.clinics.length} with a full set
+                </span>
               </Link>
             ))}
           </div>
           <p className="small muted" style={{ marginTop: 16 }}>
-            Town pages exist only where at least three clinics are listed. A page with one clinic and
-            no comparison is not worth your click.
+            Town pages exist only where at least three clinics are listed. These are the towns where
+            the most of those clinics publish a complete set of prices, entry aid through to premium.
+            Every other town is one click further, through its county below.
           </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Every other town, by county</h2>
+            <Link className="small" href="/all-pages">All towns and counties</Link>
+          </div>
+          <div className="town-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+            {counties.map((c) => (
+              <Link key={c.slug} href={`/${c.slug}`}>
+                <span className="name">{c.county}</span>
+                <span>{c.clinicCount} clinics</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
