@@ -101,7 +101,7 @@ export default async function ChainPage({ params }: { params: Promise<{ chain: s
 
       <div className="profile">
         <div style={{ paddingBottom: 22, borderBottom: '1px solid var(--line)' }}>
-          <h1>{def.name} hearing test and hearing aid prices</h1>
+          <h1>{`${def.name} hearing test and hearing aid prices`}</h1>
           <p className="lede" style={{ marginTop: 10 }}>
             {answer} {when ? `Prices checked ${when}.` : ''}
           </p>

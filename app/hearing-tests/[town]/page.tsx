@@ -89,7 +89,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
 
       <div className="profile">
         <div style={{ paddingBottom: 22, borderBottom: '1px solid var(--line)' }}>
-          <h1>Hearing tests in {t.town}</h1>
+          <h1>{`Hearing tests in ${t.town}`}</h1>
           <p className="lede" style={{ marginTop: 10, fontSize: 16 }}>
             {t.clinics.length} clinics listed
             {withPrices.length > 0 && <> · {withPrices.length} publish a pair price{cheapest != null && <>, from {money(cheapest)}</>}</>}
