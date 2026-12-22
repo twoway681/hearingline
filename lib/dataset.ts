@@ -15,7 +15,7 @@ import type {
 } from './types';
 import { isVerifiedRegistration } from './types';
 
-const SNAPSHOT = '2026-12-21';
+const SNAPSHOT = '2026-12-22';
 export const MIN_TOWN_CLINICS = 3;
 export const MIN_PRICE_ROWS_FOR_PRICE_PAGE = 3;
 export const MIN_CLINICS_PER_MODEL = 10;
@@ -35,15 +35,18 @@ function build(): Dataset {
   for (const c of clinics) {
     const display = c.town.trim().replace(/\s+/g, ' ');
     if (!display) continue;
-    // Case and spacing are noise in the sources: "LONDON" and "London" are one town.
-    const key = display.toLowerCase();
+    // Case, spacing and punctuation are noise in the sources: "LONDON",
+    // "London", "Burnham on Sea" and "Burnham-On-Sea" are one town each, and one
+    // town must be one page. Key on the URL slug so a spelling variant cannot
+    // become a second town with a suffixed slug that no page serves.
+    const key = slugify(display);
+    if (!key) continue;
     let t = townMap.get(key);
     if (!t) {
-      t = { slug: slugify(display), town: display, county: c.county, clinics: [], hasHub: false };
+      t = { slug: key, town: display, county: c.county, clinics: [], hasHub: false };
       townMap.set(key, t);
     } else if (t.town === t.town.toUpperCase() && display !== display.toUpperCase()) {
       t.town = display;
-      t.slug = slugify(display);
     }
     if (!t.county && c.county) t.county = c.county;
     t.clinics.push(c);

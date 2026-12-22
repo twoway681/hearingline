@@ -56,6 +56,10 @@ interface LegacyRow {
   source_datasets?: string[] | null;
   confidence?: number | null;
   price_note?: string | null;
+  /** ISO date a later pass read this row's prices, overriding the collection-run date. */
+  price_checked?: string | null;
+  /** The page that pass read, when it is not the row's first source. */
+  price_source?: string | null;
   batch?: number;
   fix_batch?: number;
   merged_from?: string[];
@@ -231,7 +235,7 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
   for (const row of rows) {
     const postcode = normalisePostcode(row.postcode) || null;
     const geo = postcode ? geoFile.postcodes[postcode] ?? null : null;
-    const checkedAt = CHECKED_BY_SRC[row.src] ?? null;
+    const checkedAt = row.price_checked ?? CHECKED_BY_SRC[row.src] ?? null;
     const sources = (row.source_urls || []).filter(Boolean);
     const nhsSource = sources.find((u) => /nhs/i.test(u)) ?? null;
     const fromOpenData = row.src === 'open-data';
@@ -327,7 +331,7 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
             ? fromOpenData
               ? { checkedAt: '2026-12-21', sourceUrl: null, publisher: 'open data' }
               : checkedAt
-                ? { checkedAt, sourceUrl: sources[0] ?? row.website ?? null, publisher: 'clinic website' }
+                ? { checkedAt, sourceUrl: row.price_source ?? sources[0] ?? row.website ?? null, publisher: 'clinic website' }
                 : null
             : null,
         contact: checkedAt

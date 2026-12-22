@@ -283,6 +283,13 @@ export default async function ClinicPage({ params }: { params: Promise<{ clinicI
             </table>
           )}
 
+          {clinic.organisation.group !== 'Independent' && clinic.priceSummary.aidPricePoints > 0 && (
+            <p className="small muted" style={{ marginTop: 12, maxWidth: '70ch' }}>
+              Branch of {clinic.organisation.group}: these are the chain&apos;s national published
+              prices, not a price this branch sets.
+            </p>
+          )}
+
           {clinic.priceSummary.unstatedBasis.length > 0 && (
             <p className="small muted" style={{ marginTop: 12, maxWidth: '70ch' }}>
               Some prices do not state whether they are for one aid or a pair. Those are shown as

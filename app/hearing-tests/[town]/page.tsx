@@ -33,7 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
 export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
   const { town } = await params;
   const t = getTown(town);
-  if (!t) notFound();
+  if (!t) {
+    // A town whose slug used to carry a "-uk" suffix (a spelling variant of the
+    // same town was held as a second town) keeps working: send it to the one page.
+    const merged = getTown(town.replace(/-uk$/, ''));
+    if (merged) permanentRedirect(`/hearing-tests/${merged.slug}`);
+    notFound();
+  }
 
   const ds = getDataset();
 

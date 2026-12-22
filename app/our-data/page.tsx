@@ -78,7 +78,7 @@ export default function OurDataPage() {
               <td>&quot;No prices published&quot;, with the date we looked</td>
             </tr>
             <tr>
-              <td>Not checked yet (open-data imports, and chains whose prices only render by script)</td>
+              <td>Not checked yet (open-data imports, and sites that did not load when read)</td>
               <td className="num">{stats.unchecked.toLocaleString('en-GB')}</td>
               <td>&quot;Prices not checked yet&quot;, with where the record came from</td>
             </tr>
@@ -88,6 +88,7 @@ export default function OurDataPage() {
         <h2>Where it comes from</h2>
         <ul>
           <li><strong>Clinic websites</strong> (interim source, {stats.total.toLocaleString('en-GB')} records). Name, address, phone, hearing test price, entry and premium hearing aid prices. Each record keeps the URLs it was read from, and each price shows the date it was read.</li>
+          <li><strong>Chain price lists</strong>. Where a clinic is a branch of a chain that publishes one national price list, the branch carries that list and says so on the page. The price is the chain&apos;s, not a figure the branch set, and the source link goes to the chain&apos;s price page.</li>
           <li><strong>Open data</strong> ({stats.unchecked.toLocaleString('en-GB')} records imported, mostly from Foursquare OS Places, Overture and its upstream providers Microsoft, BrightQuery, Uberall and Meta, under the CDLA-Permissive-2.0 and Apache-2.0 licences). These give the name, address, phone, website and coordinates. They carry no prices, because nobody has read the clinic&apos;s own page yet, and the card says so rather than calling the clinic price-less.</li>
           <li><strong>postcodes.io</strong> (Open Government Licence) for postcode coordinates where the open-data record has none, so distances are ours rather than Google&apos;s.</li>
           <li><strong>CQC</strong> (planned, daily API under OGL): every registered location, registration start and end dates, regulated activities, ratings. Not yet connected.</li>
@@ -118,6 +119,7 @@ export default function OurDataPage() {
         <ul>
           <li>Street addresses are missing for some records where the source page gave only a town and postcode; those records fall back to town plus postcode.</li>
           <li>Some long multi-site addresses could not be verified against the row&apos;s own postcode.</li>
+          <li>Around 1,200 records read during the 20-21 December collection carry no separate date for their price check, so their price line shows no date. The date is recorded for every record read since.</li>
           <li>Duplicate businesses were merged where the same location appeared under two names; the merged names are kept in the record&apos;s source trail.</li>
           <li>Brand and model names are only present where a clinic printed them next to a price. Absence of a brand does not mean the clinic does not stock it.</li>
         </ul>
