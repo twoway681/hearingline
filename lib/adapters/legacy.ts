@@ -328,7 +328,7 @@ export function adaptLegacy(rows: LegacyRow[], geoFile: GeoFile): ClinicRecord[]
       checked: {
         prices:
           prices.length > 0
-            ? fromOpenData
+            ? fromOpenData && !row.price_checked
               ? { checkedAt: '2026-12-21', sourceUrl: null, publisher: 'open data' }
               : checkedAt
                 ? { checkedAt, sourceUrl: row.price_source ?? sources[0] ?? row.website ?? null, publisher: 'clinic website' }
